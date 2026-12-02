@@ -19,5 +19,5 @@
 
 ## 開源專案
 
-- [TrainerHub 居家復健訓練網](https://trainerhub.cc): 動作、視覺、認知與口腔的居家練習工具，支援成績 CSV 匯出與 PWA 安裝；開發者遊戲在獨立網域的沙盒中執行
+- [居家訓練網（Rehab Trainer Hub）](https://trainerhub.cc/): 動作、視覺、認知與口腔的居家練習工具，支援成績 CSV 匯出與 PWA 安裝；開發者遊戲在獨立網域的沙盒中執行
 - [GitHub 原始碼庫](https://github.com/ian030590): 視覺復健評估工具、實驗範式與醫療自動化腳本

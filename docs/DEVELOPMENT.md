@@ -26,7 +26,7 @@ npm run audit:seo
 npm run preview
 ```
 
-公開的文章副本會將舊站網址換成正式網址。建置結束會逐位元組比對，確認副本只有這項差異，並檢查文章導覽、HTML 連結、CSS／JavaScript／圖片路徑、核准標籤、圖片唯一性與 Sitemap。SEO 檢查以 `dist/` 為範圍。原有 `/projects`、`/blog`、`/contact`、`/sponsor` 及 `/content/...html` 路徑保持可用；Cloudflare Workers 會將 `.html` 請求導向對應的簡潔網址。
+公開的文章副本會將舊站網址換成正式網址，並統一居家訓練網的延伸練習區塊與頁尾連結。建置結束會逐位元組比對，確認副本只有上述差異，並檢查文章導覽、HTML 連結、CSS／JavaScript／圖片路徑、核准標籤、圖片唯一性與 Sitemap。SEO 檢查以 `dist/` 為範圍。原有 `/projects`、`/blog`、`/contact`、`/sponsor` 及 `/content/...html` 路徑保持可用；Cloudflare Workers 會將 `.html` 請求導向對應的簡潔網址。
 
 ## GitHub Actions 與 Cloudflare Workers 部署
 

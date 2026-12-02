@@ -140,6 +140,16 @@ class BloggerSyncTests(unittest.TestCase):
             self.assertNotIn('material-symbols-outlined', item['body']['content'])
             self.assertEqual(sync.managed_posts([remote(item)])['VisualRehab_001'][1], item['marker'])
 
+    def test_every_export_ends_with_the_branded_hub_link(self):
+        for art in sync.articles.collect_article_metadata():
+            with self.subTest(source=art['old_filename']):
+                html = sync.export_article(art)['body']['content']
+                self.assertNotIn('居家復健訓練網', html)
+                soup = sync.BeautifulSoup(html, 'html.parser')
+                links = soup.select('.article-container > section:last-child a')
+                self.assertEqual([(a['href'], a.get_text()) for a in links],
+                                 [('https://trainerhub.cc/', '前往居家訓練網（Rehab Trainer Hub）')])
+
     def test_checkpoint_is_replaced_atomically(self):
         with tempfile.TemporaryDirectory(prefix='blogger-state-') as directory:
             path = Path(directory) / 'state.json'

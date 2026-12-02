@@ -22,7 +22,7 @@ SCOPE = 'https://www.googleapis.com/auth/blogger'
 TOKEN_URL = 'https://oauth2.googleapis.com/token'
 STATE_FILE = ROOT / '.blogger' / 'state.json'
 MARKER = 'data-ian-blogger-sync'
-EXPORT_VERSION = 2
+EXPORT_VERSION = 3
 POST_STYLE = '''<style>
 .ian-blogger-article { line-height:1.85; overflow-wrap:anywhere; }
 .ian-blogger-article img { max-width:100%; height:auto; }
@@ -143,6 +143,7 @@ def export_article(art):
                 node[attr] = urljoin(base_url, node[attr])
     wrapper = soup.new_tag('div', attrs={'class': 'ian-blogger-article',
                                        MARKER: json.dumps(marker, separators=(',', ':'))})
+    container.append(BeautifulSoup(articles.trainerhub_cta_html(blogger=True), 'html.parser').section)
     wrapper.append(container)
     return {'source': source_id, 'marker': marker,
             'body': {'title': title, 'labels': labels, 'published': art['date_published'],

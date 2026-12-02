@@ -163,7 +163,7 @@ class PublicUrlTests(unittest.TestCase):
 
 
 class AstroAssetsTests(unittest.TestCase):
-    def test_staging_changes_only_legacy_urls_and_excludes_private_sources(self):
+    def test_staging_changes_only_legacy_urls_and_hub_cta_and_excludes_private_sources(self):
         with tempfile.TemporaryDirectory(prefix='astro-assets-tests-') as temporary:
             root = Path(temporary)
             for directory in ('assets', 'css', 'icons', 'js'):
@@ -177,8 +177,8 @@ class AstroAssetsTests(unittest.TestCase):
             (references / 'private.pdf').write_bytes(b'private reference')
             source = root / 'content' / 'VisualRehab' / '001_article.html'
             source.parent.mkdir()
-            template = '<!doctype html>\r\n<link rel="canonical" href="{origin}/article">\r\n<p>保留原始文章 &amp; 日期</p>\r\n'
-            original = template.format(origin='https://ian030590.trainerhub.cc').encode('utf-8')
+            template = '<!doctype html>\r\n<link rel="canonical" href="{origin}/article">\r\n<article><p>保留原始文章 &amp; 日期</p>{cta}</article>\r\n'
+            original = template.format(origin='https://ian030590.trainerhub.cc', cta='').encode('utf-8')
             source.write_bytes(original)
             current = dict(article(1), old_filename=source.name, new_filename=source.name,
                            summary='摘要', img_src='', tags=['視覺復健'], read_time='約 1 分鐘閱讀',
@@ -192,7 +192,7 @@ class AstroAssetsTests(unittest.TestCase):
                 build.prepare_astro_assets([current])
             self.assertEqual(source.read_bytes(), original)
             self.assertEqual((public / source.relative_to(root)).read_bytes(),
-                             template.format(origin='https://ian.trainerhub.cc').encode('utf-8'))
+                             template.format(origin='https://ian.trainerhub.cc', cta=build.trainerhub_cta_html()).encode('utf-8'))
             self.assertFalse((public / 'content' / 'References').exists())
             self.assertFalse(stale.exists())
             self.assertIn('window.__STATIC_ARTICLES__', (public / 'js' / 'articles-data.js').read_text(encoding='utf-8'))

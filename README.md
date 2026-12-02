@@ -4,7 +4,7 @@
 
 I build digital practice tools and workflow utilities informed by occupational therapy, clinical research, and everyday work.
 
-[個人網站](https://ian.trainerhub.cc) · [居家訓練網](https://trainerhub.cc) · [Email](mailto:rainbowh9490@gmail.com)
+[個人網站](https://ian.trainerhub.cc) · [居家訓練網（Rehab Trainer Hub）](https://trainerhub.cc/) · [Email](mailto:rainbowh9490@gmail.com)
 
 ## 我在做什麼
 
@@ -16,7 +16,7 @@ I build digital practice tools and workflow utilities informed by occupational t
 
 | 公開專案 | 內容 |
 | --- | --- |
-| [**RehabTrainerHub**](https://github.com/ian030590/RehabTrainerHub) | [居家訓練網](https://trainerhub.cc)：整合動作、視覺、認知與口腔練習、衛教資訊及開發者遊戲庫。支援練習參數設定、成績 CSV 匯出，並讓審核通過的 jsPsych 遊戲在獨立網域執行。 |
+| [**RehabTrainerHub**](https://github.com/ian030590/RehabTrainerHub) | [居家訓練網（Rehab Trainer Hub）](https://trainerhub.cc/)：整合動作、視覺、認知與口腔練習、衛教資訊及開發者遊戲庫。支援練習參數設定、成績 CSV 匯出，並讓審核通過的 jsPsych 遊戲在獨立網域執行。 |
 | [**OcuTrain**](https://github.com/ian030590/OcuTrain) | Windows 數位眼球動作訓練工具，以 C#／.NET、WebView2 與 Tobii Eye Tracker 5 Bridge 串接眼動設備及網頁練習介面。 |
 
 ## 臨床研究與工作流工具

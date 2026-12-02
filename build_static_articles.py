@@ -1394,25 +1394,7 @@ def build_article_html(art, all_articles):
           <!-- Prev & Next Article Navigation -->
           {prev_next_html}
 
-          <!-- TrainerHub CTA & Back to Blog Navigation -->
-          <div class="article-trainerhub-cta">
-            <div class="trainerhub-cta-card">
-              <div class="trainerhub-cta-badge">
-                <span class="material-symbols-outlined" aria-hidden="true">neurology</span>
-                <span>居家自主復健實踐</span>
-              </div>
-              <h3 class="trainerhub-cta-title">將臨床復健實證融入日常生活：TrainerHub 居家訓練網</h3>
-              <p class="trainerhub-cta-desc">
-                專為神經動作、視覺注意力與認知功能設計的互動式數位復能工具。免安裝、隨開隨練，讓中風復健、視野訓練與日常認知練習在家也能持續進行。
-              </p>
-              <div class="trainerhub-cta-actions">
-                <a href="https://trainerhub.cc" class="button-primary trainerhub-cta-btn" target="_blank" rel="noopener" title="前往 TrainerHub 居家復健訓練網">
-                  前往 TrainerHub 居家訓練網
-                  <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
-                </a>
-              </div>
-            </div>
-          </div>
+          {trainerhub_cta_html()}
 
           <div class="article-bottom-actions">
             <a href="/blog" class="button-secondary">
@@ -1439,7 +1421,7 @@ def build_article_html(art, all_articles):
           <a href="/">首頁</a>
           <a href="/projects">專案</a>
           <a href="/blog">專業文章</a>
-          <a href="https://trainerhub.cc" target="_blank" rel="noopener" title="TrainerHub 居家復健訓練網">居家訓練網</a>
+          {TRAINERHUB_FOOTER}
           <a href="/contact">聯絡</a>
           <a href="/sponsor">贊助我</a>
         </div>
@@ -1707,8 +1689,46 @@ def validate_generated_site(all_articles):
 
     print(f'Validation passed: {len(additional_articles)} articles have consistent series navigation, CSS, JSON-LD, navbar, back-link, unique images and zero conflict files. Checked {internal_link_count} internal HTML links, {len(catalog_links)} catalog links and {len(sitemap_links)} sitemap URLs, including fragment targets.')
 
+TRAINERHUB_BRAND = '居家訓練網（Rehab Trainer Hub）'
+TRAINERHUB_URL = 'https://trainerhub.cc/'
+TRAINERHUB_DESCRIPTION = f'{TRAINERHUB_BRAND}提供在瀏覽器開啟的動作、視覺、認知與口腔練習活動，並保存當次紀錄；不提供個別評估、診斷或治療。'
+TRAINERHUB_FOOTER = f'<a href="{TRAINERHUB_URL}" rel="noopener" target="_blank">{TRAINERHUB_BRAND}</a>'
+
+
+def trainerhub_cta_html(blogger=False):
+    heading = f'延伸練習：{TRAINERHUB_BRAND}'
+    label = f'前往{TRAINERHUB_BRAND}'
+    if blogger:
+        return (f'<section><h3>{heading}</h3><p>{TRAINERHUB_DESCRIPTION}</p>'
+                f'<p><a href="{TRAINERHUB_URL}">{label}</a></p></section>')
+    return (f'<div class="article-trainerhub-cta"><div class="trainerhub-cta-card">'
+            f'<h3 class="trainerhub-cta-title">{heading}</h3>'
+            f'<p class="trainerhub-cta-desc">{TRAINERHUB_DESCRIPTION}</p>'
+            f'<div class="trainerhub-cta-actions"><a class="button-primary trainerhub-cta-btn" '
+            f'href="{TRAINERHUB_URL}" rel="noopener" target="_blank">{label}</a></div></div></div>')
+
+
 def public_article_bytes(source):
-    return source.read_bytes().replace(b'https://ian030590.trainerhub.cc/', (SITE_BASE_URL + '/').encode())
+    html = source.read_bytes().decode().replace('https://ian030590.trainerhub.cc/', SITE_BASE_URL + '/')
+    start = html.find('<div class="article-trainerhub-cta">')
+    if start >= 0:
+        # Splice the balanced div without serializing unrelated source markup.
+        depth = 0
+        for tag in re.finditer(r'</?div\b[^>]*>', html[start:], re.I):
+            depth += -1 if tag.group().startswith('</') else 1
+            if depth == 0:
+                html = html[:start] + trainerhub_cta_html() + html[start + tag.end():]
+                break
+        else:
+            raise ValueError(f'Unclosed article CTA in {source}')
+    else:
+        position = html.find('<div class="article-bottom-actions">')
+        if position < 0:
+            position = html.index('</article>')
+        html = html[:position] + trainerhub_cta_html() + html[position:]
+    html = re.sub(r'<a href="https://trainerhub\.cc/?" rel="noopener" target="_blank" title="[^"]*">居家訓練網</a>',
+                  TRAINERHUB_FOOTER, html)
+    return html.encode()
 
 
 def prepare_astro_assets(all_articles):

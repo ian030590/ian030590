@@ -5,6 +5,7 @@ import worker from '../worker/index.js';
 
 const endpoint = 'https://ian.trainerhub.cc/api/articles';
 const environment = { BLOGGER_API_KEY: 'test-private-key', ASSETS: { fetch: async () => Response.json({}) } };
+const hubLink = '<a href="https://trainerhub.cc/">前往居家訓練網（Rehab Trainer Hub）</a>';
 let calls = [];
 globalThis.fetch = async (input, init) => {
   const url = new URL(input);
@@ -14,14 +15,16 @@ globalThis.fetch = async (input, init) => {
   assert.equal(url.searchParams.get('view'), 'READER');
   assert.ok(!url.searchParams.has('key'), 'Credentials stay out of request URLs');
   return Response.json(url.searchParams.get('pageToken')
-    ? { items: [{ id: '2', labels: ['原生標籤'] }] }
-    : { items: [{ id: '1' }], nextPageToken: 'next' });
+    ? { items: [{ id: '2', content: hubLink, labels: ['原生標籤'] }] }
+    : { items: [{ id: '1', content: hubLink }], nextPageToken: 'next' });
 };
 
 let response = await worker.fetch(new Request(endpoint + '?labels=ignored'), environment);
 assert.equal(response.status, 200);
 assert.equal(calls.length, 2);
-assert.deepEqual((await response.json()).items.map((p) => p.id), ['1', '2']);
+const { items } = await response.json();
+assert.deepEqual(items.map((p) => p.id), ['1', '2']);
+for (const post of items) assert.equal(post.content, hubLink);
 assert.equal(response.headers.get('Cache-Control'), 'no-store', 'Only the shared Google response is cached');
 
 response = await worker.fetch(new Request(endpoint), {});

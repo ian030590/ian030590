@@ -305,7 +305,7 @@ async function reader(request, env, post, posts, status = 200) {
     rewrite.on('#reader-body', { element: (element) => element.after(`
       <section class="article-support" aria-labelledby="article-support-title">
         <h2 id="article-support-title">這篇文章對你有幫助嗎？</h2>
-        <a href="https://trainerhub.cc" target="_blank" rel="noopener">TrainerHub 居家練習工具</a>
+        <a href="https://trainerhub.cc/" target="_blank" rel="noopener">居家訓練網（Rehab Trainer Hub）</a>
         <a href="/rss.xml">用 RSS 訂閱新文章</a>
         <a href="https://buymeacoffee.com/ian030590?utm_source=article&amp;utm_medium=inline" target="_blank" rel="noopener">在 Buy Me a Coffee 贊助</a>
       </section>`, { html: true }) });
