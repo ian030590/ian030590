@@ -4,17 +4,17 @@
 
 ## 本機開發與建置 ／ Astro
 
-需要 Node.js 22.12 以上（CI 使用 Node.js 26）及 Python 3.12 以上。
+先安裝 Node.js 22.12 以上（CI 使用 Node.js 26）和 uv。執行 `uv sync` 會準備 Python 3.12 環境並安裝套件。
 
 ```sh
 npm ci
-python -m pip install -r requirements.txt
+uv sync
 npm run dev
 ```
 
 主要頁面位於 `src/pages/`，共用導覽、頁尾及 SEO 資訊位於 `src/components/` 與 `src/layouts/`。原有 CSS、瀏覽器 JavaScript、圖示及圖片維持在 `css/`、`js/`、`icons/` 與 `assets/`。
 
-`npm run dev`、`npm run check` 與 `npm run build` 會先執行 `python build_static_articles.py`，將文章原檔及公開資產準備到忽略版本控制的 `.generated/public/`，同時產生文章目錄、RSS 與 Sitemap。Astro 從這裡取得公開資產，並輸出完整網站到 `dist/`。文獻原文、維護文件與測試程式不會發布。
+`npm run dev`、`npm run check` 與 `npm run build` 會先執行 `uv run python build_static_articles.py`，將文章原檔及公開資產準備到忽略版本控制的 `.generated/public/`，同時產生文章目錄、RSS 與 Sitemap。Astro 從這裡取得公開資產，並輸出完整網站到 `dist/`。文獻原文、維護文件與測試程式不會發布。
 
 文章仍以 `content/` 的既有 HTML 為 Git → Blogger 同步來源，不改寫原檔或發布日期。正式站的文章列表、全文、標籤與 RSS 由 Worker 從 Blogger 讀取後在伺服器產生 HTML，首次回應即包含全文與 SEO metadata。已匯入文章沿用個人站 `/content/...` 簡潔網址；Blogger 手動新增的文章使用 `/article?id=...`。初次限速匯入尚未完成的舊網址暫時提供原文；匯入後自動改用 Blogger，列表不混入本機文章。Blogger 無法使用時回傳 503，不以舊內文代替遠端更新。`article_editorial_copy.py` 保留編輯稿供寫作核對，部署流程不會用它覆寫既有文章。
 
@@ -68,8 +68,8 @@ npm run preview
 
 1. 在 Google Cloud 專案啟用 Blogger API v3，建立 OAuth client 並設定同意畫面。如果是 Web application client，加入 redirect URI `http://127.0.0.1:8765/`。一般 Google 帳號使用 External 類型；這與工具是否僅供個人自用是不同設定。若應用程式為 External / Testing，加入自己的帳號為測試使用者；Blogger scope 的測試授權與 refresh token 有 7 天期限。長期排程應先完成品牌設定，再於 Audience 將 Publishing status 改為 In production，最後重新授權取得新憑證。這可移除測試模式的 7 天期限，但憑證仍可能被撤銷或失效。
 2. 執行 `npm run blogger:auth`，輸入 client ID、client secret，並在開啟的 Google 頁面登入授權。腳本會使用 state 與 PKCE 核對回應，將 refresh token 寫入 `.blogger/credentials.json`，不印出 token。
-3. 在已登入 GitHub CLI 的終端執行 `python -B scripts/blogger_auth.py --github-secrets`，上傳 `BLOGGER_CLIENT_ID`、`BLOGGER_CLIENT_SECRET`、`BLOGGER_REFRESH_TOKEN` 至 repository 的加密 Actions Secrets。也可以在 [GitHub Secrets 設定](https://github.com/ian030590/ian030590/settings/secrets/actions) 手動設定。Secrets 不會寫入 Git 檔案。
-4. 在本機 `.blogger/credentials.json` 加入 `api_key` 欄位，再執行 `python -B scripts/blogger_auth.py --worker-secret`，將它設定為 Cloudflare Worker 的 `BLOGGER_API_KEY` secret。Blogger API key 不需要上傳 GitHub。此 key 必須允許伺服器端請求；使用 HTTP referrer 限制的 key 不適用 Worker，可限制為僅能呼叫 Blogger API。
+3. 在已登入 GitHub CLI 的終端執行 `uv run python -B scripts/blogger_auth.py --github-secrets`，上傳 `BLOGGER_CLIENT_ID`、`BLOGGER_CLIENT_SECRET`、`BLOGGER_REFRESH_TOKEN` 至 repository 的加密 Actions Secrets。也可以在 [GitHub Secrets 設定](https://github.com/ian030590/ian030590/settings/secrets/actions) 手動設定。Secrets 不會寫入 Git 檔案。
+4. 在本機 `.blogger/credentials.json` 加入 `api_key` 欄位，再執行 `uv run python -B scripts/blogger_auth.py --worker-secret`，將它設定為 Cloudflare Worker 的 `BLOGGER_API_KEY` secret。Blogger API key 不需要上傳 GitHub。此 key 必須允許伺服器端請求；使用 HTTP referrer 限制的 key 不適用 Worker，可限制為僅能呼叫 Blogger API。
 
 `.blogger/`、`.dev.vars` 與 `.env*` 均已被 Git 忽略，建置也不會發布它們。憑證不得放進 `blogger.config.json`、workflow YAML 或公開 JavaScript。更換憑證時重新執行對應上傳指令；本機檔案應留在自己的電腦。
 
@@ -99,7 +99,7 @@ npm run preview
 可在 Actions 手動執行工作流程：`apply=false`（預設）只列出新增／更新／刪除數量，`apply=true` 才會寫入一批。本機可執行：
 
 ```sh
-python -B scripts/blogger_sync.py --export-only
+uv run python -B scripts/blogger_sync.py --export-only
 npm run blogger:plan
 npm run blogger:sync
 ```
@@ -112,7 +112,7 @@ npm run blogger:sync
 
 網站分類直接採用 Blogger 回傳的 `labels`，不限制為本機六個標籤；同步新增的文章會先沿用原有標籤。後續更新會保留在 Blogger 額外新增的標籤。本機來源內容未變更時，也不會覆蓋在 Blogger 手動修改的標題、文字或標籤；來源下次修改時，以本機全文為準。
 
-本機刪除來源後，同步會將具有本 repository 標記的對應遠端文章移到垃圾桶。手動建立或其他來源的 Blogger 文章不會被刪除。已改成草稿的遠端文章無法使用 Blogger 的垃圾桶 API，同步會停止並要求人工處理該篇，避免永久刪除。若本機文章清單完全為空，預設中止；確定要移除全部同步文章時才於本機執行 `python -B scripts/blogger_sync.py --apply --allow-empty`。
+本機刪除來源後，同步會將具有本 repository 標記的對應遠端文章移到垃圾桶。手動建立或其他來源的 Blogger 文章不會被刪除。已改成草稿的遠端文章無法使用 Blogger 的垃圾桶 API，同步會停止並要求人工處理該篇，避免永久刪除。若本機文章清單完全為空，預設中止；確定要移除全部同步文章時才於本機執行 `uv run python -B scripts/blogger_sync.py --apply --allow-empty`。
 
 復原時先停用同步 workflow，再從 Blogger 垃圾桶還原文章或還原來源檔案。重新啟用前執行 dry run，確認不會再次移除。若要回復網站為靜態架構，應回復遷移前的頁面、Worker 與 Wrangler 路由設定後重新建置部署；原始文章位元組不受此遷移影響。停用本地 OAuth 授權可至 Google 帳號撤銷應用程式權限。
 

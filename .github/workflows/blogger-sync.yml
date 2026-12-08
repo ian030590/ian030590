@@ -32,15 +32,14 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - uses: actions/setup-python@v7
+      - uses: astral-sh/setup-uv@v7
         with:
-          python-version: '3.12'
-          cache: pip
-      - run: python -m pip install -r requirements.txt
+          enable-cache: true
+      - run: uv sync --locked
       - name: Verify local export and synchronization tests
         run: |
-          python -B -m unittest discover -s scripts -p test_blogger_sync.py
-          python -B scripts/blogger_sync.py --export-only
+          uv run python -B -m unittest discover -s scripts -p test_blogger_sync.py
+          uv run python -B scripts/blogger_sync.py --export-only
       - name: Restore cooldown checkpoint
         id: checkpoint
         uses: actions/cache/restore@v5
@@ -56,9 +55,9 @@ jobs:
           APPLY: ${{ github.event_name != 'workflow_dispatch' || inputs.apply }}
         run: |
           if [ "$APPLY" = 'true' ]; then
-            python -B scripts/blogger_sync.py --apply
+            uv run python -B scripts/blogger_sync.py --apply
           else
-            python -B scripts/blogger_sync.py
+            uv run python -B scripts/blogger_sync.py
           fi
       - name: Save checkpoint even after an API limit error
         if: always()
