@@ -2,268 +2,310 @@
 name: 蔡泓恩｜職能治療師
 description: 視覺復健研究、臨床實證文章與開源復健工具的個人網站
 colors:
-  primary: "#064c86"
-  primary-strong: "#003864"
-  link: "#0f6cbd"
-  link-hover: "#064c86"
-  badge-fill: "#deedff"
-  canvas: "#f7faff"
-  surface: "#ffffff"
-  surface-subtle: "#edf4fc"
-  ink: "#0a1220"
-  ink-secondary: "#3d5068"
-  ink-muted: "#526e8e"
-  line-subtle: "#d5e4f5"
-  line: "#c7d9ee"
-  line-strong: "#7694b7"
-  error: "#b42318"
-  dark-canvas: "#070d18"
-  dark-surface: "#0e1726"
-  dark-surface-raised: "#142032"
-  dark-ink: "#f7faff"
-  dark-ink-secondary: "#9bb3d1"
-  dark-ink-muted: "#7694b7"
-  dark-line: "#233348"
-  dark-primary: "#0f6cbd"
-  dark-primary-hover: "#064c86"
-  dark-link: "#529deb"
-  dark-link-hover: "#8ebff6"
-  dark-badge-fill: "#002646"
-  dark-error: "#fda29b"
+  primary: "#0b3f73"
+  primary-strong: "#062e56"
+  link: "#0b3f73"
+  link-hover: "#052f57"
+  focus: "#125d91"
+  badge-fill: "rgb(107 163 180 / 17%)"
+  badge-text: "#174a60"
+  error: "#9c2b20"
+  canvas: "#eaf2fb"
+  surface: "#f8fbfe"
+  surface-subtle: "#e8f0f5"
+  ink: "#162e40"
+  ink-secondary: "#394e60"
+  ink-muted: "#445b6d"
+  line-subtle: "#cedce2"
+  line: "#b5c8d1"
+  line-strong: "#607b8b"
+  light-sky: "#6fa8dc82"
+  light-leaf: "#9cc7a496"
+  light-dawn: "#f2c87988"
+  glass-reading: "rgb(255 255 255 / 90%)"
+  glass-chrome: "rgb(245 251 253 / 86%)"
+  glass-control: "rgb(255 255 255 / 32%)"
+  glass-edge: "rgb(83 117 135 / 38%)"
+  glass-highlight: "rgb(255 255 255 / 90%)"
+  flute-reflection: "rgb(255 255 255 / 50%)"
+  flute-shade: "rgb(11 63 115 / 14%)"
+  dark-primary: "#225786"
+  dark-primary-strong: "#286595"
+  dark-link: "#acd5ff"
+  dark-link-hover: "#deefff"
+  dark-focus: "#9adaff"
+  dark-badge-fill: "rgb(105 171 184 / 19%)"
+  dark-badge-text: "#b9e5ed"
+  dark-error: "#ffb1a8"
+  dark-canvas: "#0a1424"
+  dark-surface: "#142737"
+  dark-surface-subtle: "#203647"
+  dark-ink: "#edf5f8"
+  dark-ink-secondary: "#c3d3dd"
+  dark-ink-muted: "#adbfcd"
+  dark-line-subtle: "#304957"
+  dark-line: "#405968"
+  dark-line-strong: "#8199aa"
+  dark-light-sky: "#467ab4c9"
+  dark-light-leaf: "#518b68c7"
+  dark-light-dawn: "#bc884ecc"
+  dark-glass-reading: "rgb(15 33 48 / 92%)"
+  dark-glass-chrome: "rgb(20 40 56 / 90%)"
+  dark-glass-control: "rgb(130 170 196 / 10%)"
+  dark-glass-edge: "rgb(151 188 205 / 32%)"
+  dark-glass-highlight: "rgb(202 227 239 / 49%)"
+  dark-flute-reflection: "rgb(255 255 255 / 14%)"
+  dark-flute-shade: "rgb(0 0 0 / 25%)"
+  on-primary: "#fff"
+  callout-warning-edge: "#e53e3e"
+  callout-warning-fill: "rgba(229, 62, 62, 0.06)"
+  callout-amber-edge: "#dd6b20"
+  callout-amber-fill: "rgba(221, 107, 32, 0.06)"
+  callout-success-edge: "#137333"
+  callout-success-fill: "rgba(19, 115, 51, 0.06)"
 typography:
   display:
     fontFamily: "Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, PingFang TC, Microsoft JhengHei, sans-serif"
-    fontSize: "clamp(36px, 4.2vw, 56px)"
+    fontSize: "clamp(2.5rem, 4.5vw, 4rem)"
     fontWeight: 700
-    lineHeight: 1.4
+    lineHeight: 1.22
+    letterSpacing: "-0.035em"
+  display-tablet:
+    fontFamily: "Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, PingFang TC, Microsoft JhengHei, sans-serif"
+    fontSize: "clamp(34px, 4.5vw, 48px)"
+    fontWeight: 700
+    lineHeight: 1.22
+    letterSpacing: "-0.035em"
+  display-mobile:
+    fontFamily: "Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, PingFang TC, Microsoft JhengHei, sans-serif"
+    fontSize: "clamp(32px, 6.5vw, 44px)"
+    fontWeight: 700
+    lineHeight: 1.22
     letterSpacing: "-0.035em"
   headline:
     fontFamily: "Noto Sans TC, sans-serif"
-    fontSize: "clamp(28px, 3vw, 40px)"
+    fontSize: "clamp(2rem, 3.3vw, 3rem)"
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.035em"
+  section-heading:
+    fontFamily: "Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, PingFang TC, Microsoft JhengHei, sans-serif"
+    fontSize: "clamp(28px, 3vw, 34px)"
+    fontWeight: 700
+    lineHeight: 1.45
+    letterSpacing: "-0.025em"
+  group-heading:
+    fontFamily: "Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, PingFang TC, Microsoft JhengHei, sans-serif"
+    fontSize: "clamp(24px, 3vw, 32px)"
+    fontWeight: 600
+    lineHeight: 1.35
   title:
-    fontFamily: "Noto Sans TC, sans-serif"
+    fontFamily: "Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, PingFang TC, Microsoft JhengHei, sans-serif"
     fontSize: "22px"
     fontWeight: 600
     lineHeight: 1.35
-  article-heading:
+  featured-title:
     fontFamily: "Noto Sans TC, sans-serif"
+    fontSize: "23px"
+    fontWeight: 600
+    lineHeight: 1.32
+  panel-title:
+    fontFamily: "Noto Sans TC, sans-serif"
+    fontSize: "19px"
+    fontWeight: 600
+    lineHeight: 1.35
+  article-heading:
+    fontFamily: "Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, PingFang TC, Microsoft JhengHei, sans-serif"
     fontSize: "24px"
     fontWeight: 800
     lineHeight: 1.4
+  article-subheading:
+    fontFamily: "Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, PingFang TC, Microsoft JhengHei, sans-serif"
+    fontSize: "20px"
+    fontWeight: 700
+    lineHeight: 1.4
   body:
-    fontFamily: "Noto Sans TC, sans-serif"
+    fontFamily: "Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, PingFang TC, Microsoft JhengHei, sans-serif"
     fontSize: "18px"
     fontWeight: 400
     lineHeight: 1.75
   article-body:
-    fontFamily: "Noto Sans TC, sans-serif"
+    fontFamily: "Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, PingFang TC, Microsoft JhengHei, sans-serif"
     fontSize: "18px"
     fontWeight: 500
     lineHeight: 1.85
   label:
-    fontFamily: "Noto Sans TC, sans-serif"
+    fontFamily: "Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, PingFang TC, Microsoft JhengHei, sans-serif"
     fontSize: "16px"
     fontWeight: 600
-    lineHeight: 1.6
+  action-label:
+    fontFamily: "Noto Sans TC, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, PingFang TC, Microsoft JhengHei, sans-serif"
+    fontSize: "16px"
+    fontWeight: 700
+    lineHeight: 1.4
 rounded:
+  caption: "4px"
+  series-row: "6px"
   sm: "8px"
   control: "9px"
-  panel: "10px"
-  card: "14px"
+  secondary: "10px"
+  popover: "16px"
+  panel: "20px"
   pill: "999px"
 spacing:
   xs: "8px"
-  sm: "12px"
-  md: "16px"
-  lg: "24px"
+  sm: "16px"
+  md: "24px"
+  lg: "32px"
   xl: "48px"
-  section: "72px"
+  wide: "72px"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.surface}"
-    typography: "{typography.label}"
+    textColor: "{colors.on-primary}"
     rounded: "{rounded.control}"
-    padding: "11px 20px"
-    height: "44px"
+    typography: "{typography.action-label}"
+    padding: "8px 24px"
+    height: "48px"
   button-primary-hover:
     backgroundColor: "{colors.primary-strong}"
-    textColor: "{colors.surface}"
+    textColor: "{colors.on-primary}"
   button-secondary:
-    backgroundColor: "transparent"
+    backgroundColor: "{colors.glass-control}"
     textColor: "{colors.link}"
-    rounded: "{rounded.control}"
-    padding: "10px 18px"
+    rounded: "{rounded.secondary}"
+    padding: "8px 16px"
     height: "44px"
   button-secondary-hover:
     backgroundColor: "{colors.badge-fill}"
-    textColor: "{colors.link}"
+    textColor: "{colors.link-hover}"
   tag:
     backgroundColor: "{colors.badge-fill}"
-    textColor: "{colors.primary-strong}"
-    typography: "{typography.label}"
+    textColor: "{colors.badge-text}"
     rounded: "{rounded.pill}"
-    padding: "3px 10px"
-  card:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.card}"
+    typography: "{typography.label}"
+    padding: "0 16px"
   input:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.sm}"
-    padding: "11px 12px"
+    padding: "8px 16px"
     height: "46px"
+  reading-panel:
+    backgroundColor: "{colors.glass-reading}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.panel}"
+    padding: "48px"
+  navigation:
+    backgroundColor: "{colors.glass-chrome}"
+    textColor: "{colors.ink-secondary}"
+    rounded: "{rounded.panel}"
+  article-card:
+    backgroundColor: "{colors.glass-reading}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.panel}"
 ---
 
 # Design System: 蔡泓恩｜職能治療師
 
 ## Overview
 
-**Creative North Star: "The Researcher's Notebook"**
+**Creative North Star: "治療室的長虹條紋玻璃隔間"**
 
-這個網站像一本整理得當的研究筆記：紙面明亮，藍色墨水標出該追下去的地方，每一筆紀錄都能回溯來源。視覺權威來自真實內容，包含論文題目、發表日期、作者、DOI 與可開啟的工具，裝飾不參與說服。
+在治療室裡，隔間上的直紋讓人看得出玻璃的位置。網站沿用這個線索標示導覽列與相框。讀者從導覽走進一篇文章後，標題、圖說、內文與參考文獻都落在同一塊磨砂面板上，視線可以從段落一路移到 DOI 連結。
 
-版面密度中等偏疏。首頁以不對稱雙欄、細分隔線與可展開的紀錄列組織資訊，文章頁維持單一閱讀動線。動態只回應操作，例如 hover、展開與選單開合，並遵守減少動態偏好。
-
-字級是這套系統的硬性條件。讀者包含低視能與腦傷後視覺、認知受限者，因此版面以重排因應窄螢幕，文字不縮小。
+首頁用本人照片介紹治療師，學術成果則列出題目、日期與作者。兩者都保留原本可辨識的細節。照片保持清晰，文字有足夠的字級、行距與對比，讀者放大頁面後仍能繼續閱讀。
 
 **Key Characteristics:**
 
-- 藍、白、灰藍的單色相系統，沒有漸層。
-- Noto Sans TC 單一字族，以字重與尺寸建立層級。
-- 研究資料與專案清單以分隔線列表呈現，文章入口才使用卡片。
-- 淺色與深色主題共用語意 token，由使用者選擇或系統偏好決定。
+- 天藍、葉綠與暖黃光分布在畫布上。切換深色主題時，三處光源轉成較深的藍、綠與琥珀色。
+- 直紋標示導覽與照片邊緣。承載長文的磨砂板有平滑底色和明亮上緣。
+- 使用 Noto Sans TC，以字級、字重與段落間距區分標題、正文和出處。
+- 淺色與深色主題共用語意 token。讀者可以自行選擇主題，也可以跟隨系統偏好。
 
 ## Colors
 
-冷調藍灰墨水在微帶藍的紙面上書寫，藍色只標示可操作與需要注意的位置。
-
 ### Primary
 
-- **Notebook Ink Blue**：主要按鈕與品牌強調，hover 時轉為 **Deep Archive Blue**。
-- **Annotation Blue**：文字連結、次要按鈕、目前頁面標示與焦點外框，是讀者最常看到的互動色。
-- **Index Tab Blue**：標籤與徽章底色，搭配 Deep Archive Blue 文字。
+主要按鈕使用實心墨藍與白字。文字連結在淺色主題也呈墨藍色，切到深色主題時轉為淺藍。表單錯誤訊息另有一組紅色文字。鍵盤焦點、文字選取範圍、插入點和捲軸各自引用對應的主題色。
+
+### Secondary
+
+晨光只用於頁面底層。固定的三道放射漸層由左上方的天藍、右下方的葉綠及右上方的暖光組成。光源位置固定，頁面捲動時，面板從光場上方經過。分類標籤另用淡藍綠底與有對比的文字色，顏色本身不代表研究結果或療效。
 
 ### Neutral
 
-- **Paper Canvas**：全站畫布。
-- **Clean Sheet**：卡片、輸入框與浮層表面。
-- **Margin Wash**：交替區段、摘要框與次要底色。
-- **Carbon Ink / Graphite / Pencil**：主要文字、次要文字與日期等輔助資訊。
-- **Ruled Line / Soft Rule / Firm Rule**：卡片外框、細分隔線，以及 hover 與輸入框外框。
+淺色用霧藍畫布與深藍灰字，深色用夜藍畫布與淺色字。正文使用主文字色，學經歷與文章說明使用次要文字色，輸入提示使用輔助文字色。欄位及作用中的導覽連結使用實色表面，細分隔線與欄位外框各有獨立色值。
 
-### Dark Theme
+**The Action Is Not Text Rule.** 按鈕填色取用 `--primary` 與 `--primary-strong`。連結及強調文字取用 `--accent`、`--color-text-accent` 或 `--color-text-accent-strong`，讓深色主題能獨立調整文字亮度。
 
-深色主題以 **Night Desk** 畫布、**Dark Sheet** 卡片與 **Raised Sheet** 浮層的亮度階梯表現層級。互動藍往亮處位移，維持對比。
-
-### Named Rules
-
-**The Blue Ink Rule.** 介面色只用藍、白與灰藍。紅色系僅用於錯誤狀態。
-
-**The No Gradient Rule.** 不使用漸層、光暈或彩色裝飾背景。
-
-**The Frozen Callout Exception.** 文章提示框的紅、橙、綠左邊線屬於既有文章的語意標示，只留在文章內容，不擴散到其他介面。
-
-**The Action Is Not Text Rule.** 按鈕底色 token（`--primary`、`--primary-strong`）只用於填色。強調文字使用 `--color-text-accent` 與 `--color-text-accent-strong`，深色主題才能維持 4.5:1 以上的對比。
+**The Frozen Callout Exception.** 既有文章提示框保留左側 5px 色線。警示、提醒與正向提示分別使用紅、橙、綠色及相應的淡底，這組色碼限於文章提示框。
 
 ## Typography
 
-**Display Font:** Noto Sans TC（fallback：系統無襯線字體、PingFang TC、Microsoft JhengHei）
-**Body Font:** Noto Sans TC
-**Label/Mono Font:** 同 Noto Sans TC；程式碼使用系統等寬字體
+全站以 Noto Sans TC 排繁體中文，依裝置回退至系統無襯線字體，包括 PingFang TC 與 Microsoft JhengHei。研究日期使用等寬數字。程式碼與系列編號可使用系統等寬字體。
 
-**Character:** 單一字族讓繁體中文保持穩定易讀，層級靠字重與尺寸對比完成，像同一支筆用不同力道書寫。
-
-### Hierarchy
-
-- **Display**：首頁 hero 主標，全頁一次。
-- **Headline**：頁面標題與首頁區段標題。
-- **Title**：卡片標題與列表項目標題。
-- **Article Heading**：文章內 h2；h3 為 20px、字重 700。
-- **Body**：介面內文，段落最大寬度約 65ch。
-- **Article Body**：文章內文，字重略高以提升長文辨識。
-- **Label**：日期、標籤、表單標籤、圖說與導覽輔助資訊。
-
-### Named Rules
+| 層級 | 讀者看到的用途 |
+| --- | --- |
+| Display | 首頁主標以 700 字重及 1.22 行高呈現。桌面、平板與手機各有對應的彈性字級。 |
+| Headline / Section heading | 頁面標題與區段標題交代所在位置。專案分組標題的字級隨欄寬調整。 |
+| Title / Article heading | 專案列標題使用 22px。長文章以 24px 的二級標題和 20px 的三級標題區分段落。 |
+| Body / Article body | 一般正文為 18px、行高 1.75。文章正文至少 18px、字重 500、行高 1.85，引用來源可另行辨讀。 |
+| Label | 16px 用於圖說、標籤、日期和表單標示。研究日期與圖說保有自己的空間。 |
 
 **The 16px Floor Rule.** 任何可見中文不得小於 16px，包含圖說、日期、標籤、導覽與產品預覽。
 
-**The Reflow Rule.** 窄螢幕改變欄數與排列，不縮小內文。
+**The Reflow Rule.** 窄螢幕改變欄數與排列，保留正文與標籤字級。長標題和麵包屑可以換行。
 
 ## Layout
 
-內容容器最大寬度 1200px，兩側保留 16px，700px 以下為 14px。區段垂直間距為 72px 至 84px，交替使用畫布與 Margin Wash 分段。
+一般內容寬度上限為 1200px，左右各留 16px。相鄰內容以 8px 為間距基準。主要面板的內距從桌面的 48px，在寬度 960px 以下改為 32px，再於 700px 以下改為 24px。側欄、文章手機版與相框依內容另設內距。
 
-編輯型區段使用不對稱雙欄，常見比例為 0.8fr 比 1.2fr 與 1.4fr 比 0.8fr，欄距 48px 至 72px，窄螢幕收合為單欄。文章列表可使用卡片格線，專案頁使用分組清單，聯絡面板以細分隔線區分各項聯絡管道。主要斷點落在 980px、900px、700px 與 640px 附近。
+首頁介紹與照片在 760px 以下排成單欄，章節連結排成兩欄。專案頁將分組標題與專案列並排，960px 以下改為上下排列。每組專案共用一塊面板，各列之間以分隔線區分。學經歷與可展開的研究紀錄也沿用這種列間分隔。
 
-文章頁採無外框的白色閱讀版面，深色主題沿用表面底色。麵包屑、主圖與內文共用一欄，內文寬度為 `--article-measure`（42.75rem），在 18px 字級下每行約 38 個全形字，降低視野缺損與中風後讀者換行時的負擔。
+文章閱讀板置中，桌面正文欄寬約 42.75rem，以預設字級估算，每行約 38 個全形字。手機版兩側內距減為 16px。寬度在 768px 以下時，長文的麵包屑可獨占一列，文章標題可使用整行寬度換行。表格則在自己的容器內水平捲動。
 
 ## Elevation & Depth
 
-系統採混合策略：研究列表、學經歷與區段保持平面，以線條與底色分層；卡片、文章主圖與產品預覽使用低而柔和的藍調陰影。深色主題以表面亮度表達高度，陰影僅輔助。
+遠處是固定的光場，最靠近讀者的是字和照片。控制項與相框可以透出較多背景色，承載段落的面板則提高不透明度。玻璃外緣有一圈 1px 邊框，頂邊較亮。外側陰影向下偏移 12px、模糊 32px，淺色主題用淡墨藍陰影，深色用較深的近黑色陰影。按鈕上緣的內側反光另計。
 
-### Shadow Vocabulary
+**The Reading Glass Rule.** 長文底色的不透明度至少 90%，現行淺色面板為 90% 白色，深色面板為 92% 深藍色。面板的背景濾鏡為 `blur(20px) saturate(150%)`。一般文章列表卡片沿用底色與邊框，只有精選卡片另外套用背景濾鏡。
 
-- **Resting Sheet** (`box-shadow: 0 8px 24px rgba(0, 56, 100, 0.08)`)：卡片與文章主圖的靜止狀態。
-- **Lifted Sheet** (`box-shadow: 0 16px 36px rgba(0, 56, 100, 0.12)`)：需要提升層級的互動狀態。
-- **Dark Resting** (`box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45)`)：深色主題的卡片。
+**The Reeded Glass Rule.** 直紋只用在頁首、首頁相框、章節導覽列與頁尾。每 12px 為一條凹槽，由暗緣過渡到窄亮面，再逐漸回到暗緣。正文、文章摘要和照片本身保持平滑清晰。
 
-### Named Rules
-
-**The Flat Records Rule.** 研究紀錄、專案清單與學經歷不加陰影，它們是筆記內容，不是浮起的物件。
+瀏覽器缺少背景濾鏡時，閱讀板及控制項改用實色表面，導覽改用次要表面。讀者偏好降低透明度時，也採用實色並關閉模糊。兩種情況都保留直紋，因此仍可辨認導覽的位置。
 
 ## Shapes
 
-圓角克制，隨元件尺度遞增：照片、輸入框與表格 8px，按鈕 9px，摘要面板 10px，卡片 14px。全圓角只用於標籤與細指示線。邊框一律 1px，文章提示框的 5px 左邊線是唯一例外。
+共用面板採 20px 圓角，橫跨全寬的頁尾保留直角。欄位和表格用 8px，主按鈕用 9px，次按鈕和照片內框用 10px。手機選單與狀態提示面板用 16px。相片名牌用 4px，系列導覽列用 6px，分類標籤則採全圓角。圓角所在的面板使用完整外框。既有文章提示框沿用上述左邊線例外。
 
 ## Components
 
 ### Buttons
 
-沉穩、直接，文字寫明動作。
-
-- **Shape:** 微圓角（9px），最小高度 44px。
-- **Primary:** Notebook Ink Blue 底、白字、字重 600。
-- **Hover / Focus:** 底色加深；鍵盤焦點為 2px Annotation Blue 外框，offset 2px。
-- **Secondary:** 透明底、1px Annotation Blue 邊框，hover 時填入 Index Tab Blue。
+主按鈕標示當下可執行的動作，最小高度 48px，使用 16px 白字、700 字重及墨藍實底。滑鼠移入時切換互動底色，鍵盤聚焦時顯示 3px 焦點外框。次按鈕最小高度 44px，採透明度較高的底色、有對比的細外框及連結文字色。移入時，底色轉為標籤淡色。
 
 ### Chips
 
-- **Style:** Index Tab Blue 底、深藍字、全圓角，16px 字重 600。
-- **State:** 用於文章分類與專案標籤；首頁學術紀錄不使用膠囊，改用純文字標示類型。
+文章分類與專案標籤使用有色膠囊，可點選的文章分類保留 44px 高度。文章目錄的篩選按鈕有獨立的選取狀態，以實色底、白字和文章數量標示目前分類。
 
 ### Cards / Containers
 
-- **Corner Style:** 14px。
-- **Background:** Clean Sheet。
-- **Shadow Strategy:** Resting Sheet。
-- **Border:** 1px Ruled Line，hover 時轉為 Firm Rule，不位移。
-- **Internal Padding:** 約 25px，媒體區為 16:9。
+文章入口、專案分組、聯絡表單和贊助說明使用磨砂面板。面板內的摘要、欄位或紀錄列以淡底或分隔線區分。文章主圖與上下篇連結共用閱讀板，無須在每個項目上配置另一層模糊或陰影。
 
 ### Inputs / Fields
 
-- **Style:** 標籤置於欄位上方，白底、1px Firm Rule 邊框、8px 圓角，最小高度 46px。
-- **Focus:** 2px Annotation Blue 外框。
-- **Error / Disabled:** 錯誤使用語意紅色與文字說明。
+表單標籤在欄位上方。欄位採實色底、1px 外框及至少 46px 高度。輸入時使用主文字色，提示文字使用輔助文字色。聚焦時可見 2px 外框，與欄位相隔 1px。送出失敗時以文字說明錯誤。
 
 ### Navigation
 
-黏性頂部列，高 78px，半透明底搭配 12px 背景模糊。連結為 Graphite，hover 與目前頁面轉為 Annotation Blue，目前頁面帶 2px 底線。980px 以下改為原生 popover 選單。
+頁首靠近視窗上緣，最寬 1248px。桌面導覽內容高 72px。700px 以下改為 64px，距視窗上緣 8px。當前頁面的連結加上實色底、內側細框和較粗字重。980px 以下使用選單按鈕。Astro 頁面以原生 popover 展開，靜態文章沿用既有選單。
 
-### Research Record
+### Portrait & Research Records
 
-首頁學術成果的招牌元件：以原生 `details` 組成的分隔線列表，列出類型、等寬數字日期與題目，展開後顯示會議、作者與摘要，動畫 200ms 並遵守減少動態偏好。
+照片外圈以較透光的控制項底色襯托直紋，桌面框寬 32px，手機為 16px。姓名圖說另有磨砂底，讓名字在亮處與暗處都能辨讀。條紋與背景濾鏡落在外框，照片本身保持清晰。
 
-### Project Index
-
-專案頁的分組清單：左欄為分組標題，右欄為以 1px 分隔線排列的專案列，窄螢幕收合為單欄。分組依臨床相關性排序，依序為視覺與復健練習、臨床與研究流程、文件與日常工具、開發工具與其他、已封存作品。每列是一個連結，顯示名稱、用途、更新日期與 GitHub 入口，不使用預覽圖或主題標籤。
-
-### Article Reading Column
-
-文章內文 18px、行高 1.85、字重 500，搭配帶圖說的主圖、摘要框、提示框與可水平捲動的表格。
+學術紀錄使用原生 `details`，讀者可用鍵盤展開會議、作者與摘要。列高展開使用 160ms 的 ease-out，內容顯隱使用 200ms。選單與指標狀態也只在操作時變動。選擇減少動態時停用轉場。
 
 ## Do's and Don'ts
 
@@ -272,14 +314,14 @@ components:
 - **Do** 維持所有可見中文 16px 以上，文章內文 18px 以上。
 - **Do** 以真實論文、日期、作者、DOI 與工具內容建立可信度。
 - **Do** 使用語意 token，讓新元件同時支援淺色與深色主題。
-- **Do** 讓研究紀錄保持平面，以分隔線和字重分層。
+- **Do** 檢查文字與面板合成後的對比，正文和連結至少達 4.5:1。
 - **Do** 讓動態只回應使用者操作，並支援減少動態偏好。
 - **Do** 讓互動目標至少 44px，並保留可見的鍵盤焦點。
 
 ### Don't:
 
-- **Don't** 使用漸層、光暈、霓虹色或綠、青、紫等非系統色作為介面色。
+- **Don't** 把條紋放在長文後方，或在每一筆清單項目上疊加背景模糊。
 - **Don't** 加入虛構數據、推薦語、裝飾性插圖或假按鈕。
 - **Don't** 用縮小字級解決窄螢幕排版。
 - **Don't** 為了樣式調整改寫 `content/` 內未被指名的文章。
-- **Don't** 使用自訂游標、自動播放動畫或運動風格的視覺語言。
+- **Don't** 使用自訂游標、自動播放動畫，或讓晨光色場跟著指標移動。
