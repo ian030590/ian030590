@@ -7,6 +7,12 @@ import { icon } from "../src/lib/icons.js";
 const main = readFileSync(new URL("../js/main.js", import.meta.url), "utf8");
 const snapshot = readFileSync(new URL("../js/projects-data.js", import.meta.url), "utf8");
 const projectsPage = readFileSync(new URL("../src/pages/projects.astro", import.meta.url), "utf8");
+const css = readFileSync(new URL("../css/style.css", import.meta.url), "utf8");
+const disabledRule = css.match(/\.project-carousel button:disabled\s*\{([^}]+)\}/)?.[1] || "";
+assert.match(disabledRule, /visibility:\s*hidden/, "Unavailable arrows must disappear");
+assert.match(disabledRule, /pointer-events:\s*none/, "A fading arrow must release the card below it");
+assert.doesNotMatch(css, /\.project-card[^{}]*\{[^}]*text-decoration(?:-line)?:[^;}]*underline/,
+  "Hover and focus on cards must leave their text undecorated");
 assert.match(projectsPage, /data-star-icon=\{icon\("star"\)\}/);
 assert.match(projectsPage, /data-prev-icon=\{icon\("arrow_back"\)\}/);
 assert.match(projectsPage, /data-next-icon=\{icon\("arrow_forward"\)\}/);
@@ -70,6 +76,7 @@ function projectIndex(html) {
     for (const [button, label] of [[prev, "上一個專案"], [next, "下一個專案"]]) {
       assert.equal(button.name, "button");
       assert.equal(button.attribs.type, "button");
+      assert.ok(Object.hasOwn(button.attribs, "disabled"), "Controls start hidden until their track is measured");
       assert.equal(button.attribs["aria-label"], label);
       assert.equal(button.attribs["aria-controls"], track.attribs.id);
       assert.equal(children(button)[0].name, "svg");
@@ -214,13 +221,14 @@ function carouselFixture(nativeScrollEnd) {
   const carousel = {};
   const control = () => ({
     addEventListener(type, fn) { this[type] = fn; },
-    focus() { carousel.focused = this; },
+    focus() { if (!this.disabled) carousel.focused = this; },
   });
   const prev = control();
   const next = control();
   const status = { textContent: "" };
   const track = Object.assign(control(), {
     clientWidth: 760, scrollLeft: 0,
+    get scrollWidth() { return Math.max(this.clientWidth, 1289); },
     getBoundingClientRect: () => ({ left: 50 }),
     scrollBy({ left, behavior }) {
       assert.equal(behavior, undefined, "CSS controls scroll motion");
@@ -230,21 +238,22 @@ function carouselFixture(nativeScrollEnd) {
   if (nativeScrollEnd) track.onscrollend = null;
   const offsets = [0, 424.25, 848.5];
   track.children = offsets.map((offset, i) => ({
-    getBoundingClientRect: () => ({ left: 58 + offset - track.scrollLeft, width: 408.25 }),
+    getBoundingClientRect: () => ({ left: 66 + offset - track.scrollLeft, width: 408.25 }),
     getAttribute: () => `第 ${i + 1} 個，共 3 個`,
   }));
   const group = {
     get clientWidth() { return track.clientWidth; },
     querySelector: (selector) => selector === ".project-scroller" ? track : status,
     querySelectorAll: () => [prev, next],
-    toggleAttribute(name, value) { assert.equal(name, "data-overflow"); this.overflow = value; },
   };
-  return Object.assign(carousel, { group, track, prev, next, status, offsets });
+  return Object.assign(carousel, { group, track, prev, next, status });
 }
 
 for (const nativeScrollEnd of [true, false]) {
   const carousel = carouselFixture(nativeScrollEnd);
-  const { group, track, prev, next, status, offsets } = carousel;
+  const { track, prev, next, status } = carousel;
+  const middle = 264.375; // Second card's center at the track's center.
+  const end = track.scrollWidth - track.clientWidth;
   const finish = async () => {
     if (nativeScrollEnd) track.scrollend();
     else { track.scroll(); await new Promise((resolve) => setTimeout(resolve, 180)); }
@@ -252,25 +261,33 @@ for (const nativeScrollEnd of [true, false]) {
   let release;
   const response = new Promise((resolve) => { release = resolve; });
   loadProjects({ ok: true, json: () => response }, { carousel });
-  assert.ok(group.overflow && prev.disabled && !next.disabled);
+  assert.ok(prev.disabled && !next.disabled);
   assert.equal(status.textContent, "");
   next.focus();
   next.click();
-  assert.equal(track.destination, offsets[1]);
+  assert.equal(track.destination, middle);
   track.scrollLeft = 47;
   next.click();
-  assert.equal(track.destination, offsets[2], "Rapid clicks build on the pending target");
-  track.scrollLeft = offsets[1];
+  assert.equal(track.destination, end, "Rapid clicks can reach the last card at the right edge");
+  track.scrollLeft = middle;
   // A scrollend for the superseded scroll may arrive before the final snap.
   if (nativeScrollEnd) track.scrollend();
   assert.equal(status.textContent, "");
-  track.scrollLeft = offsets[2];
+  track.scrollLeft = end;
   await finish();
+  const last = track.children.at(-1).getBoundingClientRect();
+  const rightInset = track.getBoundingClientRect().left + track.clientWidth - (last.left + last.width);
+  assert.ok(Math.abs(rightInset - 16) <= 1, "The last card finishes fully visible at the track's right inset");
   assert.ok(next.disabled && !prev.disabled);
   assert.equal(carousel.focused, prev);
   assert.equal(status.textContent, "第 3 個，共 3 個");
   prev.click();
-  assert.equal(track.destination, offsets[1]);
+  assert.equal(track.destination, middle);
+  track.scrollLeft = middle;
+  await finish();
+  assert.ok(!prev.disabled && !next.disabled, "Both arrows are available between the ends");
+  assert.equal(status.textContent, "第 2 個，共 3 個");
+  next.click();
   track.pointerdown();
   track.scrollLeft = 0;
   await finish();
@@ -279,7 +296,11 @@ for (const nativeScrollEnd of [true, false]) {
   assert.equal(status.textContent, "第 1 個，共 3 個");
   track.clientWidth = 1500;
   carousel.resize();
-  assert.equal(group.overflow, false);
+  assert.ok(prev.disabled && next.disabled, "Both arrows disappear when all cards fit");
+  assert.equal(carousel.focused, track);
+  track.clientWidth = 760;
+  carousel.resize();
+  assert.ok(prev.disabled && !next.disabled, "Only the next arrow returns when the track narrows");
   assert.equal(carousel.focused, track);
   release([]);
   await settle();

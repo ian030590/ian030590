@@ -5,6 +5,8 @@
   --theme-action-light: none;
   --theme-action-dark: grid;
   accent-color: var(--accent);
+  --site-gutter: 16px;
+  --site-width: min(1248px, 100% - 2 * var(--site-gutter));
   --font-size-small: 16px;
   --font-size-body: 18px;
 
@@ -239,13 +241,14 @@ main[tabindex="-1"] {
   line-height: 1;
   display: inline-block;
 }
-.container {
-  width: min(1200px, calc(100% - 32px));
+.container,
+.site-header,
+.site-footer {
+  width: var(--site-width);
   margin-inline: auto;
 }
 .site-header {
   --nav-height: 72px;
-  width: min(1248px, calc(100% - 32px));
   margin: 16px auto 0;
   padding-inline: 24px;
   position: sticky;
@@ -413,7 +416,7 @@ main[tabindex="-1"] {
 .mobile-panel[popover] {
   position: fixed;
   inset-block: calc(16px + var(--nav-height) + 8px) auto;
-  inset-inline: 16px;
+  inset-inline: var(--site-gutter);
   border-radius: 16px;
   box-shadow: var(--shadow);
   margin: 0;
@@ -519,12 +522,13 @@ main[tabindex="-1"] {
 }
 
 .site-footer {
-  width: min(1248px, calc(100% - 32px));
   color: var(--color-text-footer);
   margin: auto auto 16px;
   padding: 48px 0;
 }
 .footer-grid {
+  width: 100%;
+  padding-inline: var(--site-gutter);
   display: flex;
   justify-content: space-between;
   gap: 32px;
@@ -615,12 +619,9 @@ main[tabindex="-1"] {
 }
 
 @media (max-width: 700px) {
-  .container {
-    width: min(100% - 32px, 1200px);
-  }
+  :root { --site-gutter: 8px; }
   .site-header {
     --nav-height: 64px;
-    width: calc(100% - 16px);
     top: 8px;
     margin-top: 8px;
     padding-inline: 16px;
@@ -773,44 +774,41 @@ main[tabindex="-1"] {
 }
 
 .project-group h2 {
-  margin: 0 8px 8px;
+  margin: 0 0 8px;
   font-size: clamp(24px, 3vw, 32px);
   font-weight: 600;
   line-height: 1.35;
 }
 
 .project-carousel {
-  --project-width: min(408px, 85vw, 100%);
+  margin-inline: calc(-1 * var(--site-gutter));
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 .project-scroller {
   display: flex;
   gap: 16px;
-  padding: 8px 8px 24px;
+  margin-block: -8px;
+  padding: 24px var(--site-gutter);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: 8px;
+  scroll-padding-inline: var(--site-gutter);
   scrollbar-width: none;
   border-radius: var(--radius);
 }
 .project-scroller::-webkit-scrollbar { display: none; }
 .project-slide {
-  flex: 0 0 var(--project-width);
+  flex: 0 0 min(408px, 85vw, 100%);
   min-width: 0;
-  scroll-snap-align: start;
-}
-/* Give the last card the same reachable start position as every other card. */
-.project-carousel[data-overflow] .project-scroller::after {
-  content: "";
-  flex: 0 0 calc(100% - var(--project-width));
-  margin-inline-start: -16px;
+  scroll-snap-align: center;
 }
 .project-carousel button {
   position: absolute;
   z-index: 1;
   top: 50%;
-  transform: translateY(-50%);
+  translate: 0 -50%;
   display: grid;
   place-items: center;
   width: 44px;
@@ -822,15 +820,13 @@ main[tabindex="-1"] {
   border-radius: 50%;
   box-shadow: var(--shadow);
 }
-.project-prev { inset-inline-start: 0; }
-.project-next { inset-inline-end: 0; }
+.project-prev { inset-inline-start: var(--site-gutter); }
+.project-next { inset-inline-end: var(--site-gutter); }
 .project-carousel button:enabled:hover { background: var(--surface); }
-.project-carousel button:disabled { color: var(--color-border-strong); cursor: default; }
-.project-carousel:not([data-overflow]) button { display: none; }
-@media (min-width: 701px) {
-  .project-carousel { margin-inline: 48px; }
-  .project-prev { inset-inline-start: -48px; }
-  .project-next { inset-inline-end: -48px; }
+.project-carousel button:disabled {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .project-card,
@@ -840,6 +836,7 @@ main[tabindex="-1"] {
 }
 
 .project-card {
+  --shadow: 0 6px 12px -6px rgb(2 16 32 / 22%);
   height: 100%;
   overflow: hidden;
   overflow-wrap: anywhere;
@@ -870,10 +867,19 @@ main[tabindex="-1"] {
   line-height: 1.35;
 }
 
-.project-card:is(:hover, :focus-visible) h3 {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.project-card:is(:hover, :focus-visible) {
+  box-shadow: 0 10px 16px -10px rgb(2 16 32 / 54%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-carousel button {
+    transition: opacity 160ms ease-out, scale 160ms ease-out, visibility 160ms;
+  }
+  .project-carousel button:disabled { scale: 0.9; }
+  .project-card {
+    transition: transform 160ms ease-out, box-shadow 160ms ease-out;
+  }
+  .project-card:is(:hover, :focus-visible) { transform: translateY(-4px); }
 }
 
 .project-card p {
@@ -1504,13 +1510,20 @@ main[tabindex="-1"] {
 /* Article Detail & Reading Experience System (EEAT & Topic Clusters) */
 
 .article-page-layout {
-  --article-measure: calc(42.75rem + 2 * var(--panel-space));
   padding-top: 32px;
   padding-bottom: 80px;
 }
 
-.article-page-layout > .container {
-  width: min(calc(100% - 32px), var(--article-measure));
+.article-page-layout > .container,
+.page-main > .container.policy-content {
+  display: grid;
+  grid-template-columns: min(100%, 46rem);
+  justify-content: center;
+}
+
+/* The policy pages also set a scoped max-width on the panel. */
+.page-main > .container.policy-content {
+  max-width: none;
 }
 
 .breadcrumb-trail {
@@ -2823,7 +2836,6 @@ a.contact-channel:hover {
 
 /* Sponsor */
 .sponsor-hero {
-  max-width: 760px;
   margin: 0 auto;
   padding-bottom: 48px;
   border-bottom: 1px solid var(--line);
@@ -2853,7 +2865,6 @@ a.contact-channel:hover {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: 56px;
-  max-width: 960px;
   margin: 48px auto 0;
 }
 .sponsor-details h2 {
@@ -3029,10 +3040,6 @@ a.contact-channel:hover {
   padding-top: 24px;
 }
 
-.sponsor-hero,
-.sponsor-details {
-  max-width: 960px;
-}
 .sponsor-hero .page-intro {
   max-width: 35em;
 }
@@ -3189,10 +3196,8 @@ a[href], button:enabled, select:enabled, summary, label[for] {
 
 @media (max-width: 700px) {
   :root { --panel-space: 24px; }
-  .site-header .nav { width: 100%; }
   .mobile-panel[popover] {
     inset-block-start: calc(8px + var(--nav-height) + 8px);
-    inset-inline: 8px;
   }
   .page-main { padding-block: 24px 48px; }
   .article-page-layout > .container { padding: 24px 16px; }

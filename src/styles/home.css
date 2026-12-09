@@ -482,9 +482,8 @@
     padding: 24px;
   }
 
-  .hero-profile {
-    width: min(100%, 400px);
-    justify-self: center;
+  .portrait {
+    max-height: 32rem;
   }
 
   .home-page .hero-actions {

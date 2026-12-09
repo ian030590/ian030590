@@ -167,10 +167,12 @@
       function sync(announceChange) {
         const index = nearest();
         const focused = document.activeElement;
-        prev.disabled = index === 0;
-        next.disabled = index === slides.length - 1;
-        if (focused === prev && prev.disabled) next.focus({ preventScroll: true });
-        if (focused === next && next.disabled) prev.focus({ preventScroll: true });
+        prev.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollWidth - track.clientWidth - track.scrollLeft <= 1;
+        if ((focused === prev || focused === next) && focused.disabled) {
+          const other = focused === prev ? next : prev;
+          (other.disabled ? track : other).focus({ preventScroll: true });
+        }
         if (announceChange && index !== current) status.textContent = slides[index].getAttribute("aria-label");
         current = index;
       }
@@ -207,15 +209,13 @@
       function resize() {
         if (measuredWidth === group.clientWidth) return;
         measuredWidth = group.clientWidth;
-        const first = slides[0].getBoundingClientRect();
-        positions = slides.map((slide) => slide.getBoundingClientRect().left - first.left);
-        const inset = first.left - track.getBoundingClientRect().left + track.scrollLeft;
-        const required = positions.at(-1) + slides.at(-1).getBoundingClientRect().width + 2 * inset;
-        const overflow = required > group.clientWidth + 1;
-        if (!overflow && (document.activeElement === prev || document.activeElement === next)) {
-          track.focus({ preventScroll: true });
-        }
-        group.toggleAttribute("data-overflow", overflow);
+        const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+        const end = track.scrollWidth - track.clientWidth;
+        positions = slides.map((slide) => {
+          const rect = slide.getBoundingClientRect();
+          const target = track.scrollLeft + rect.left + rect.width / 2 - center;
+          return Math.max(0, Math.min(end, target));
+        });
         pending = null;
         announce = false;
         sync(false);
@@ -271,7 +271,7 @@
             <h2 id="${headingId}">${escapeHtml(title)}</h2>
             <div class="project-carousel">
               <button class="project-prev" type="button" aria-label="上一個專案" aria-controls="${headingId}-track" disabled>${projectsGrid.dataset.prevIcon}</button>
-              <button class="project-next" type="button" aria-label="下一個專案" aria-controls="${headingId}-track">${projectsGrid.dataset.nextIcon}</button>
+              <button class="project-next" type="button" aria-label="下一個專案" aria-controls="${headingId}-track" disabled>${projectsGrid.dataset.nextIcon}</button>
               <div id="${headingId}-track" class="project-scroller" role="group" aria-label="專案卡片" tabindex="0">
                 ${repos.map(renderProject).join("")}
               </div>
