@@ -8,11 +8,14 @@ const main = readFileSync(new URL("../js/main.js", import.meta.url), "utf8");
 const snapshot = readFileSync(new URL("../js/projects-data.js", import.meta.url), "utf8");
 const projectsPage = readFileSync(new URL("../src/pages/projects.astro", import.meta.url), "utf8");
 assert.match(projectsPage, /data-star-icon=\{icon\("star"\)\}/);
+assert.match(projectsPage, /data-prev-icon=\{icon\("arrow_back"\)\}/);
+assert.match(projectsPage, /data-next-icon=\{icon\("arrow_forward"\)\}/);
 
-function loadProjects(response, { offline = false, withSnapshot = true } = {}) {
+function loadProjects(response, { offline = false, withSnapshot = true, carousel } = {}) {
   const grid = {
     innerHTML: "",
-    dataset: { starIcon: icon("star") },
+    dataset: { starIcon: icon("star"), prevIcon: icon("arrow_back"), nextIcon: icon("arrow_forward") },
+    querySelectorAll: () => carousel ? [carousel.group] : [],
     addEventListener(type, listener, capture) {
       assert.equal(type, "error");
       assert.equal(capture, true, "A delegated image error handler must capture non-bubbling errors");
@@ -22,10 +25,17 @@ function loadProjects(response, { offline = false, withSnapshot = true } = {}) {
   const status = { textContent: "" };
   const context = vm.createContext({
     window: {},
+    clearTimeout, setTimeout,
+    ResizeObserver: class {
+      constructor(resize) { carousel.resize = resize; }
+      observe(group) { assert.equal(group, carousel.group); }
+      disconnect() { carousel.disconnected = true; }
+    },
     localStorage: { getItem: () => null },
     document: {
       documentElement: { setAttribute() {} },
-      querySelectorAll: () => [],
+      get activeElement() { return carousel?.focused; },
+      querySelectorAll: (selector) => selector === "#projects-grid, #article-content" ? [grid] : [],
       querySelector: () => null,
       getElementById: (id) => ({ "projects-grid": grid, "projects-status": status })[id] || null,
     },
@@ -47,22 +57,34 @@ function projectIndex(html) {
   const headingIds = new Set();
   return children(parseDocument(html)).map((section) => {
     assert.equal(section.name, "section");
-    const [heading, region] = children(section);
+    const [heading, carousel] = children(section);
     assert.equal(DomUtils.getElementsByTagName("h2", section).length, 1);
     assert.equal(heading.name, "h2");
     assert.ok(heading.attribs.id);
-    assert.equal(region.attribs.role, "region");
-    assert.equal(region.attribs.tabindex, "0");
-    assert.equal(region.attribs["aria-labelledby"], heading.attribs.id);
+    assert.equal(section.attribs.role, "region");
+    assert.equal(section.attribs["aria-roledescription"], "carousel");
+    assert.equal(section.attribs["aria-labelledby"], heading.attribs.id);
     assert.ok(!headingIds.has(heading.attribs.id));
     headingIds.add(heading.attribs.id);
-    const [list] = children(region);
-    assert.equal(list.name, "ul");
-    const items = children(list);
+    const [prev, next, track, status] = children(carousel);
+    for (const [button, label] of [[prev, "上一個專案"], [next, "下一個專案"]]) {
+      assert.equal(button.name, "button");
+      assert.equal(button.attribs.type, "button");
+      assert.equal(button.attribs["aria-label"], label);
+      assert.equal(button.attribs["aria-controls"], track.attribs.id);
+      assert.equal(children(button)[0].name, "svg");
+    }
+    assert.equal(track.attribs.tabindex, "0");
+    assert.equal(status.attribs.role, "status");
+    assert.equal(status.attribs["aria-live"], "polite");
+    assert.equal(DomUtils.textContent(status), "");
+    const items = children(track);
     assert.ok(items.length, "Empty groups are omitted");
     let previousUpdate = Infinity;
-    const names = items.map((item) => {
-      assert.equal(item.name, "li");
+    const names = items.map((item, i) => {
+      assert.equal(item.attribs.role, "group");
+      assert.equal(item.attribs["aria-roledescription"], "slide");
+      assert.equal(item.attribs["aria-label"], `第 ${i + 1} 個，共 ${items.length} 個`);
       const links = DomUtils.getElementsByTagName("a", item);
       assert.equal(links.length, 1);
       const [link] = links;
@@ -169,7 +191,7 @@ assert.doesNotMatch(live.grid.innerHTML, /<script>|<b>|English summary|unused-to
 assert.equal((live.grid.innerHTML.match(/aria-label="3 顆星"/g) || []).length, 1);
 assert.equal((live.grid.innerHTML.match(/aria-label="0 顆星"/g) || []).length, records.length - excludedRepos.length - 1);
 assert.match(live.grid.innerHTML, /datetime="2027-01-01T01:00:00\+08:00">2026\/12\/31<\/time>/);
-const failedImage = { hidden: false, matches: (selector) => selector === ".project-preview img" };
+const failedImage = { hidden: false, matches: (selector) => selector === ".project-preview img, .article-visual img" };
 live.grid.onImageError({ target: failedImage });
 assert.equal(failedImage.hidden, true);
 assert.match(live.status.textContent, /已同步/);
@@ -188,4 +210,80 @@ await settle();
 assert.match(noSnapshot.grid.innerHTML, /github.com\/ian030590\?tab=repositories/);
 assert.match(noSnapshot.status.textContent, /無法更新/);
 
-console.log("Project checks passed: snapshot and live sorting, accessible scrollers, previews and fallback, stars, UTC dates, descriptions, exclusions and offline states.");
+function carouselFixture(nativeScrollEnd) {
+  const carousel = {};
+  const control = () => ({
+    addEventListener(type, fn) { this[type] = fn; },
+    focus() { carousel.focused = this; },
+  });
+  const prev = control();
+  const next = control();
+  const status = { textContent: "" };
+  const track = Object.assign(control(), {
+    clientWidth: 760, scrollLeft: 0,
+    getBoundingClientRect: () => ({ left: 50 }),
+    scrollBy({ left, behavior }) {
+      assert.equal(behavior, undefined, "CSS controls scroll motion");
+      this.destination = this.scrollLeft + left;
+    },
+  });
+  if (nativeScrollEnd) track.onscrollend = null;
+  const offsets = [0, 424.25, 848.5];
+  track.children = offsets.map((offset, i) => ({
+    getBoundingClientRect: () => ({ left: 58 + offset - track.scrollLeft, width: 408.25 }),
+    getAttribute: () => `第 ${i + 1} 個，共 3 個`,
+  }));
+  const group = {
+    get clientWidth() { return track.clientWidth; },
+    querySelector: (selector) => selector === ".project-scroller" ? track : status,
+    querySelectorAll: () => [prev, next],
+    toggleAttribute(name, value) { assert.equal(name, "data-overflow"); this.overflow = value; },
+  };
+  return Object.assign(carousel, { group, track, prev, next, status, offsets });
+}
+
+for (const nativeScrollEnd of [true, false]) {
+  const carousel = carouselFixture(nativeScrollEnd);
+  const { group, track, prev, next, status, offsets } = carousel;
+  const finish = async () => {
+    if (nativeScrollEnd) track.scrollend();
+    else { track.scroll(); await new Promise((resolve) => setTimeout(resolve, 180)); }
+  };
+  let release;
+  const response = new Promise((resolve) => { release = resolve; });
+  loadProjects({ ok: true, json: () => response }, { carousel });
+  assert.ok(group.overflow && prev.disabled && !next.disabled);
+  assert.equal(status.textContent, "");
+  next.focus();
+  next.click();
+  assert.equal(track.destination, offsets[1]);
+  track.scrollLeft = 47;
+  next.click();
+  assert.equal(track.destination, offsets[2], "Rapid clicks build on the pending target");
+  track.scrollLeft = offsets[1];
+  // A scrollend for the superseded scroll may arrive before the final snap.
+  if (nativeScrollEnd) track.scrollend();
+  assert.equal(status.textContent, "");
+  track.scrollLeft = offsets[2];
+  await finish();
+  assert.ok(next.disabled && !prev.disabled);
+  assert.equal(carousel.focused, prev);
+  assert.equal(status.textContent, "第 3 個，共 3 個");
+  prev.click();
+  assert.equal(track.destination, offsets[1]);
+  track.pointerdown();
+  track.scrollLeft = 0;
+  await finish();
+  assert.ok(prev.disabled && !next.disabled);
+  assert.equal(carousel.focused, next);
+  assert.equal(status.textContent, "第 1 個，共 3 個");
+  track.clientWidth = 1500;
+  carousel.resize();
+  assert.equal(group.overflow, false);
+  assert.equal(carousel.focused, track);
+  release([]);
+  await settle();
+  assert.equal(carousel.disconnected, true);
+}
+
+console.log("Project checks passed: carousel semantics, finite steps, rapid clicks, swipe, focus, resize, scrollend fallback, sorted cards and offline states.");

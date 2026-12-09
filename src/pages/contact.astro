@@ -1,5 +1,5 @@
 ---
-import { icon } from "../lib/icons.js";
+import { animatedIcons, icon } from "../lib/icons.js";
 import SiteLayout from '../layouts/SiteLayout.astro';
 const metadata = {
   "title": "聯絡我 | 蔡泓恩 | 職能治療師",
@@ -126,7 +126,7 @@ const metadata = {
                 <p id="contact-form-note">訊息透過寄信服務送至我的信箱，郵件與寄送紀錄可能保留。詳見<a href="/privacy">隱私權政策</a>。</p>
                 <button class="button-primary has-animated-icon" type="submit">
                   送出訊息
-                  <span class="animate-icon animate-icon--send" data-animate-icon="send" aria-hidden="true"></span>
+                  <span class="animate-icon animate-icon--send" aria-hidden="true" set:html={animatedIcons["send"]}></span>
                 </button>
               </div>
               <p id="contact-form-status" class="contact-form-status" role="status" aria-live="polite"></p>

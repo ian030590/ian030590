@@ -1,5 +1,5 @@
 ---
-import { icon } from "../lib/icons.js";
+import { animatedIcons, icon } from "../lib/icons.js";
 interface Props { path: string }
 const { path } = Astro.props;
 const links = [
@@ -21,12 +21,16 @@ const links = [
         <a class:list={['nav-link', { active: path === href }]} href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
       ))}
     </nav>
-    <button class="theme-toggle" type="button" aria-label="切換深色模式" title="切換深色模式">
-      <Fragment set:html={icon("dark_mode")} />
-      <Fragment set:html={icon("light_mode")} />
+    <button class="theme-toggle js-only" type="button">
+      <span class="theme-action-dark" title="切換至深色模式">
+        <Fragment set:html={icon("dark_mode")} /><span class="visually-hidden">切換至深色模式</span>
+      </span>
+      <span class="theme-action-light" title="切換至淺色模式">
+        <Fragment set:html={icon("light_mode")} /><span class="visually-hidden">切換至淺色模式</span>
+      </span>
     </button>
     <button class="menu-button" type="button" aria-label="選單" popovertarget="mobile-panel">
-      <span class="animate-icon animate-icon--menu" data-animate-icon="menu" aria-hidden="true"></span>
+      <span class="animate-icon animate-icon--menu" aria-hidden="true" set:html={animatedIcons["menu"]}></span>
     </button>
   </div>
   <nav id="mobile-panel" class="mobile-panel" popover aria-label="行動版導覽">

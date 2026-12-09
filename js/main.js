@@ -27,62 +27,50 @@
         })[char],
     );
 
-  // Storage can throw in private windows or with site data blocked.
-  const readTheme = () => {
-    try {
-      return localStorage.getItem("theme");
-    } catch (error) {
-      return null;
+  const themeToggle = document.querySelector(".theme-toggle");
+  if (themeToggle) {
+    const system = window.matchMedia("(prefers-color-scheme: dark)");
+    let scheme = document.querySelector('meta[name="color-scheme"]');
+    if (!scheme) {
+      scheme = document.createElement("meta");
+      scheme.name = "color-scheme";
+      document.head.append(scheme);
     }
-  };
-  const saveTheme = (theme) => {
-    try {
-      localStorage.setItem("theme", theme);
-    } catch (error) {
-      // The toggle still works for this page view.
-    }
-  };
 
-  const prefersDark = () =>
-    Boolean(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-
-  const getInitialTheme = () => {
-    const savedTheme = readTheme();
-    if (savedTheme === "dark" || savedTheme === "light") return savedTheme;
-    return prefersDark() ? "dark" : "light";
-  };
-
-  const applyTheme = (theme) => {
-    document.documentElement.setAttribute("data-theme", theme);
-    const label = theme === "dark" ? "切換至淺色模式" : "切換至深色模式";
-    document.querySelectorAll(".theme-toggle").forEach((btn) => {
-      const darkIcon = btn.querySelector(".icon-dark");
-      const lightIcon = btn.querySelector(".icon-light");
-      // Frozen article headers use inline icon visibility.
-      if (darkIcon && lightIcon?.hasAttribute("style")) {
-        darkIcon.style.display = theme === "dark" ? "none" : "inline-block";
-        lightIcon.style.display = theme === "dark" ? "inline-block" : "none";
+    const validTheme = (value) => value === "dark" || value === "light" ? value : null;
+    let override = null;
+    try { override = validTheme(localStorage.getItem("theme")); } catch { /* Storage may be blocked. */ }
+    const systemTheme = () => system.matches ? "dark" : "light";
+    const legacyLightIcon = themeToggle.querySelector(".icon-light[style]");
+    const applyTheme = () => {
+      const theme = override || systemTheme();
+      scheme.content = override || "light dark";
+      document.documentElement.setAttribute("data-theme", theme);
+      // Frozen article headers specify their action label and icon visibility inline.
+      if (legacyLightIcon) {
+        const label = theme === "dark" ? "切換至淺色模式" : "切換至深色模式";
+        themeToggle.setAttribute("aria-label", label);
+        themeToggle.title = label;
+        legacyLightIcon.style.display = theme === "dark" ? "inline-block" : "none";
+        themeToggle.querySelector(".icon-dark").style.display = theme === "dark" ? "none" : "inline-block";
       }
-      btn.setAttribute("aria-label", label);
-      btn.setAttribute("title", label);
+    };
+
+    applyTheme();
+    themeToggle.addEventListener("click", () => {
+      const next = (override || systemTheme()) === "dark" ? "light" : "dark";
+      override = next === systemTheme() ? null : next;
+      try {
+        if (override) localStorage.setItem("theme", override);
+        else localStorage.removeItem("theme");
+      } catch { /* The in-memory preference still applies to this page. */ }
+      applyTheme();
     });
-  };
-
-  applyTheme(getInitialTheme());
-
-  document.querySelectorAll(".theme-toggle").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const currentTheme =
-        document.documentElement.getAttribute("data-theme") || getInitialTheme();
-      const nextTheme = currentTheme === "dark" ? "light" : "dark";
-      saveTheme(nextTheme);
-      applyTheme(nextTheme);
-    });
-  });
-
-  if (window.matchMedia) {
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-      if (!readTheme()) applyTheme(e.matches ? "dark" : "light");
+    system.addEventListener("change", applyTheme);
+    window.addEventListener("storage", (event) => {
+      if (event.key !== "theme" && event.key !== null) return;
+      override = validTheme(event.newValue);
+      applyTheme();
     });
   }
 
@@ -92,10 +80,10 @@
 
   const menu = document.querySelector(".menu-button");
   const mobilePanel = document.querySelector(".mobile-panel");
-  if (menu && mobilePanel && !mobilePanel.hasAttribute("popover")) {
+  if (menu && mobilePanel && (!mobilePanel.hasAttribute("popover") || !("showPopover" in mobilePanel))) {
+    mobilePanel.removeAttribute("popover");
     const setMenu = (open) => {
       mobilePanel.classList.toggle("open", open);
-      menu.classList.toggle("is-open", open);
       menu.setAttribute("aria-expanded", String(open));
       menu.setAttribute("aria-label", open ? "關閉選單" : "開啟選單");
     };
@@ -110,6 +98,13 @@
     });
   }
 
+  // Image errors do not bubble, including errors on newly rendered cards.
+  document.querySelectorAll("#projects-grid, #article-content").forEach((container) => {
+    container.addEventListener("error", (event) => {
+      if (event.target.matches(".project-preview img, .article-visual img")) event.target.hidden = true;
+    }, true);
+  });
+
   const projectsGrid = document.getElementById("projects-grid");
   if (projectsGrid) {
     const projectsStatus = document.getElementById("projects-status");
@@ -122,12 +117,7 @@
       ["開發工具與其他", ["claudebraincodexhands"]],
     ];
 
-    // Image errors do not bubble. Capture them on the grid for both snapshot and live cards.
-    projectsGrid.addEventListener("error", (event) => {
-      if (event.target.matches(".project-preview img")) event.target.hidden = true;
-    }, true);
-
-    const renderProject = (repo) => {
+    const renderProject = (repo, index, group) => {
       const description = repo.description ?? "";
       const separator = description.indexOf(" / ");
       const first = description.slice(0, separator);
@@ -139,7 +129,7 @@
       const stars = escapeHtml(repo.stargazers_count ?? 0);
 
       return `
-        <li>
+        <div class="project-slide" role="group" aria-roledescription="slide" aria-label="第 ${index + 1} 個，共 ${group.length} 個">
           <a class="project-card" href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" aria-labelledby="repo-${repoPath}">
             <div class="project-preview">
               <img src="https://opengraph.githubassets.com/1/${githubUser}/${repoPath}" alt="" width="1200" height="600" loading="lazy" decoding="async" />
@@ -153,10 +143,91 @@
               </div>
             </div>
           </a>
-        </li>
+        </div>
       `;
     };
 
+    function wireCarousel(group) {
+      const track = group.querySelector(".project-scroller");
+      const slides = Array.from(track.children);
+      const [prev, next] = group.querySelectorAll("button");
+      const status = group.querySelector('[role="status"]');
+      let pending = null;
+      let current = 0;
+      let announce = false;
+      let measuredWidth;
+      let positions = [];
+      let timer;
+
+      function nearest() {
+        return positions.reduce((best, x, i) =>
+          Math.abs(x - track.scrollLeft) < Math.abs(positions[best] - track.scrollLeft) ? i : best, 0);
+      }
+
+      function sync(announceChange) {
+        const index = nearest();
+        const focused = document.activeElement;
+        prev.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+        if (focused === prev && prev.disabled) next.focus({ preventScroll: true });
+        if (focused === next && next.disabled) prev.focus({ preventScroll: true });
+        if (announceChange && index !== current) status.textContent = slides[index].getAttribute("aria-label");
+        current = index;
+      }
+      function settle() {
+        if (pending !== null && Math.abs(positions[pending] - track.scrollLeft) > 1) return;
+        pending = null;
+        sync(announce);
+        announce = false;
+      }
+      function step(direction) {
+        const from = pending ?? nearest();
+        const target = from + direction;
+        if (!slides[target]) return;
+        pending = target;
+        announce = true;
+        const left = positions[target] - track.scrollLeft;
+        track.scrollBy({ left });
+        if (Math.abs(left) <= 1) settle();
+      }
+      prev.addEventListener("click", () => step(-1));
+      next.addEventListener("click", () => step(1));
+      for (const event of ["pointerdown", "wheel", "keydown", "focusin"]) {
+        track.addEventListener(event, () => {
+          pending = null;
+          announce = true;
+        }, { passive: true });
+      }
+      if ("onscrollend" in track) track.addEventListener("scrollend", settle);
+      else track.addEventListener("scroll", () => {
+        clearTimeout(timer);
+        timer = setTimeout(settle, 150);
+      }, { passive: true });
+
+      function resize() {
+        if (measuredWidth === group.clientWidth) return;
+        measuredWidth = group.clientWidth;
+        const first = slides[0].getBoundingClientRect();
+        positions = slides.map((slide) => slide.getBoundingClientRect().left - first.left);
+        const inset = first.left - track.getBoundingClientRect().left + track.scrollLeft;
+        const required = positions.at(-1) + slides.at(-1).getBoundingClientRect().width + 2 * inset;
+        const overflow = required > group.clientWidth + 1;
+        if (!overflow && (document.activeElement === prev || document.activeElement === next)) {
+          track.focus({ preventScroll: true });
+        }
+        group.toggleAttribute("data-overflow", overflow);
+        pending = null;
+        announce = false;
+        sync(false);
+      }
+      resize();
+      const observer = new ResizeObserver(resize);
+      observer.observe(group, { box: "border-box" });
+      return () => { observer.disconnect(); clearTimeout(timer); };
+    }
+
+    let disconnect = [];
+    let lastMarkup;
     const renderProjects = (repositories) => {
       if (!Array.isArray(repositories)) throw new Error("Invalid project list");
       const targetList = repositories.filter(
@@ -165,6 +236,9 @@
       );
 
       if (!targetList.length) {
+        disconnect.forEach((stop) => stop());
+        disconnect = [];
+        lastMarkup = null;
         projectsGrid.innerHTML = '<p class="empty-state">尚無公開開源專案。</p>';
         return;
       }
@@ -188,21 +262,29 @@
       groups.at(-1).repos.push(...active.values());
       groups.push({ title: "已封存作品", repos: archived });
 
-      projectsGrid.innerHTML = groups.map(({ title, repos }, index) => {
+      const markup = groups.map(({ title, repos }, index) => {
         if (!repos.length) return "";
         const headingId = `project-group-${index + 1}`;
         repos.sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at));
         return `
-          <section class="project-group">
+          <section class="project-group" role="region" aria-roledescription="carousel" aria-labelledby="${headingId}">
             <h2 id="${headingId}">${escapeHtml(title)}</h2>
-            <div class="project-scroller" role="region" tabindex="0" aria-labelledby="${headingId}">
-              <ul class="project-entries" role="list">
+            <div class="project-carousel">
+              <button class="project-prev" type="button" aria-label="上一個專案" aria-controls="${headingId}-track" disabled>${projectsGrid.dataset.prevIcon}</button>
+              <button class="project-next" type="button" aria-label="下一個專案" aria-controls="${headingId}-track">${projectsGrid.dataset.nextIcon}</button>
+              <div id="${headingId}-track" class="project-scroller" role="group" aria-label="專案卡片" tabindex="0">
                 ${repos.map(renderProject).join("")}
-              </ul>
+              </div>
+              <span class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></span>
             </div>
           </section>
         `;
       }).join("");
+      if (markup === lastMarkup) return;
+      lastMarkup = markup;
+      disconnect.forEach((stop) => stop());
+      projectsGrid.innerHTML = markup;
+      disconnect = Array.from(projectsGrid.querySelectorAll(".project-carousel"), wireCarousel);
     };
 
     if (snapshot.repositories.length) {
@@ -344,7 +426,7 @@
             .join("");
           const imageMarkup = post.imageUrl
             ? `<div class="article-visual">
-                <img src="${escapeHtml(post.imageUrl)}" alt="" ${index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} onerror="this.remove();" />
+                <img src="${escapeHtml(post.imageUrl)}" alt="" ${index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} />
                 ${badge}
               </div>`
             : `<div class="article-visual no-image">${badge}</div>`;
@@ -394,8 +476,7 @@
         button.addEventListener("click", () => {
           renderArticles(Number(button.dataset.page));
           articleContent.focus({ preventScroll: true });
-          const top = articleContent.getBoundingClientRect().top + window.scrollY - 90;
-          window.scrollTo({ top, behavior: "instant" });
+          articleContent.scrollIntoView({ block: "start" });
         });
       });
     };
@@ -447,8 +528,6 @@
         renderArticles();
       });
     }
-
-    if (blogSearchInput && clearSearchBtn) blogSearchInput.closest(".search-widget").hidden = false;
 
     const initArticles = (articles) => {
       allPosts = articles

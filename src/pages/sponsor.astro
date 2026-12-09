@@ -1,4 +1,5 @@
 ---
+import { animatedIcons } from "../lib/icons.js";
 import SiteLayout from '../layouts/SiteLayout.astro';
 const metadata = {
   "title": "贊助我 | 蔡泓恩 | 職能治療師",
@@ -43,7 +44,7 @@ const metadata = {
           <div class="sponsor-hero-actions">
             <a class="button-primary has-animated-icon" href="https://buymeacoffee.com/ian030590" target="_blank" rel="noopener">
               在 Buy Me a Coffee 贊助
-              <span class="animate-icon animate-icon--external-link" data-animate-icon="external-link" aria-hidden="true"></span>
+              <span class="animate-icon animate-icon--external-link" aria-hidden="true" set:html={animatedIcons["external-link"]}></span>
             </a>
           </div>
           <p class="sponsor-handle">帳號：<strong>ian030590</strong></p>
@@ -57,7 +58,7 @@ const metadata = {
               <li>將研究與工作現場的問題轉化為小型工具與原型。</li>
               <li>維護公開的專案、文章與知識分享。</li>
             </ul>
-            <a class="text-link has-animated-icon" href="/projects">查看公開專案<span class="animate-icon animate-icon--arrow-right" data-animate-icon="arrow-right" aria-hidden="true"></span></a>
+            <a class="text-link has-animated-icon" href="/projects">查看公開專案<span class="animate-icon animate-icon--arrow-right" aria-hidden="true" set:html={animatedIcons["arrow-right"]}></span></a>
           </section>
 
           <div class="sponsor-notes">

@@ -21,6 +21,17 @@ const image = new URL('/assets/ian-tsai.jpg', Astro.site);
 <html lang="zh-TW">
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem('theme'); } catch (error) {}
+        if (theme === 'dark' || theme === 'light') {
+          document.querySelector('meta[name="color-scheme"]').content = theme;
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      })();
+    </script>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -45,25 +56,13 @@ const image = new URL('/assets/ian-tsai.jpg', Astro.site);
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
     <Fragment set:html={fontLinks} />
     <link rel="stylesheet" href="/css/style.css" />
-    <script is:inline>
-      (function () {
-        document.documentElement.classList.add('js');
-        var theme = null;
-        try { theme = localStorage.getItem('theme'); } catch (error) {}
-        if (theme === 'dark' || theme === 'light') {
-          document.documentElement.setAttribute('data-theme', theme);
-        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        }
-      })();
-    </script>
+    <noscript><style is:inline>.js-only { display: none !important; }</style></noscript>
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳至主要內容</a>
     <SiteHeader path={path} />
     <slot />
     <SiteFooter />
-    <script is:inline src="/js/animate-icons.js"></script>
     {projects && <script is:inline src="/js/projects-data.js"></script>}
     <script is:inline src="/js/main.js"></script>
   </body>
