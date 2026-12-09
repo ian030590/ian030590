@@ -28,6 +28,10 @@ assert.doesNotMatch(css, /\.project-card[^{}]*\{[^}]*text-decoration(?:-line)?:[
 assert.match(projectsPage, /data-star-icon=\{icon\("star"\)\}/);
 assert.match(projectsPage, /data-prev-icon=\{icon\("arrow_back"\)\}/);
 assert.match(projectsPage, /data-next-icon=\{icon\("arrow_forward"\)\}/);
+assert.doesNotMatch(projectsPage, /role="status"/, "The page has no project sync announcement");
+const [noscript] = DomUtils.getElementsByTagName("noscript", parseDocument(projectsPage));
+const [fallbackLink] = DomUtils.getElementsByTagName("a", noscript);
+assert.equal(fallbackLink?.attribs.href, "https://github.com/ian030590?tab=repositories");
 
 function loadProjects(response, { offline = false, withSnapshot = true, carousel } = {}) {
   const grid = {
@@ -40,7 +44,6 @@ function loadProjects(response, { offline = false, withSnapshot = true, carousel
       this.onImageError = listener;
     },
   };
-  const status = { textContent: "" };
   const context = vm.createContext({
     window: {},
     clearTimeout, setTimeout,
@@ -55,7 +58,7 @@ function loadProjects(response, { offline = false, withSnapshot = true, carousel
       get activeElement() { return carousel?.focused; },
       querySelectorAll: (selector) => selector === "#projects-grid, #article-content" ? [grid] : [],
       querySelector: () => null,
-      getElementById: (id) => ({ "projects-grid": grid, "projects-status": status })[id] || null,
+      getElementById: (id) => id === "projects-grid" ? grid : null,
     },
     fetch: (url) => {
       assert.match(url, /type=owner/);
@@ -64,7 +67,7 @@ function loadProjects(response, { offline = false, withSnapshot = true, carousel
   });
   if (withSnapshot) vm.runInContext(snapshot, context);
   vm.runInContext(main, context);
-  return { grid, status };
+  return { grid };
 }
 
 const settle = () => new Promise((resolve) => setImmediate(resolve));
@@ -154,11 +157,9 @@ const snapshotIndex = [
 for (const options of [{ offline: true }, {}]) {
   const page = loadProjects({ ok: false }, options);
   assert.deepEqual(projectIndex(page.grid.innerHTML), snapshotIndex, "Sorted snapshot renders before the request finishes");
-  assert.match(page.status.textContent, /2026-11-09/);
   const saved = page.grid.innerHTML;
   await settle();
   assert.equal(page.grid.innerHTML, saved, "Offline/rate-limited requests preserve saved projects");
-  assert.match(page.status.textContent, /2026-11-09/);
 }
 
 const repo = (name, fields = {}) => ({
@@ -213,7 +214,6 @@ assert.match(live.grid.innerHTML, /datetime="2027-01-01T01:00:00\+08:00">2026\/1
 const failedImage = { hidden: false, matches: (selector) => selector === ".project-preview img, .article-visual img" };
 live.grid.onImageError({ target: failedImage });
 assert.equal(failedImage.hidden, true);
-assert.match(live.status.textContent, /已同步/);
 
 const excluded = loadProjects({ ok: true, json: async () => excludedRepos });
 await settle();
@@ -227,7 +227,7 @@ assert.deepEqual(projectIndex(malformed.grid.innerHTML), snapshotIndex);
 const noSnapshot = loadProjects(null, { offline: true, withSnapshot: false });
 await settle();
 assert.match(noSnapshot.grid.innerHTML, /github.com\/ian030590\?tab=repositories/);
-assert.match(noSnapshot.status.textContent, /無法更新/);
+assert.match(noSnapshot.grid.innerHTML, /class="empty-state"/);
 
 function carouselFixture(nativeScrollEnd, { count = 3, width = 760, cardWidth = 408.25 } = {}) {
   const carousel = {};

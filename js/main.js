@@ -107,7 +107,6 @@
 
   const projectsGrid = document.getElementById("projects-grid");
   if (projectsGrid) {
-    const projectsStatus = document.getElementById("projects-status");
     const snapshot = window.GITHUB_PROJECTS || { repositories: [] };
     const excludedRepos = [githubUser.toLowerCase(), "myportfolio"];
     const projectGroups = [
@@ -291,9 +290,6 @@
 
     if (snapshot.repositories.length) {
       renderProjects(snapshot.repositories);
-      if (projectsStatus) {
-        projectsStatus.textContent = `目前顯示 ${snapshot.synced_at} 整理的公開專案，正在取得最新清單。`;
-      }
     }
 
     fetch(
@@ -303,16 +299,9 @@
         if (!response.ok) throw new Error("GitHub API request failed");
         return response.json();
       })
-      .then((repositories) => {
-        renderProjects(repositories);
-        if (projectsStatus) projectsStatus.textContent = "已同步 GitHub 最新公開專案。";
-      })
+      .then(renderProjects)
       .catch(() => {
-        if (snapshot.repositories.length) {
-          if (projectsStatus) projectsStatus.textContent = `目前顯示 ${snapshot.synced_at} 整理的公開專案；最新動態請見各專案的 GitHub 頁面。`;
-          return;
-        }
-        if (projectsStatus) projectsStatus.textContent = "專案清單暫時無法更新。";
+        if (snapshot.repositories.length) return;
         projectsGrid.innerHTML = `
           <div class="empty-state">
             <p>GitHub 暫時沒有回應，請<a href="https://github.com/${githubUser}?tab=repositories" target="_blank" rel="noopener noreferrer">前往 GitHub 查看公開專案</a>。</p>

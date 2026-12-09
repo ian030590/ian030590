@@ -2614,14 +2614,6 @@ a.prev-next-card:hover {
 .featured-platform-banner .tags {
   margin-bottom: var(--space-related);
 }
-.projects-status {
-  color: var(--muted);
-  font-size: var(--font-size-small);
-  margin: 0;
-}
-.projects-status:empty {
-  display: none;
-}
 
 /* Contact */
 .contact-hero {
@@ -3044,7 +3036,6 @@ a.contact-channel:hover {
 }
 
 #articles-status:not(:empty),
-.projects-status:not(:empty),
 #article-content > .empty-state,
 .projects-grid > .empty-state {
   margin: 0 0 var(--space-related);
