@@ -13,6 +13,7 @@
   --nav-height: 72px;
   --site-gutter: 16px;
   --site-width: min(1248px, 100% - 2 * var(--site-gutter));
+  --font-size-caption: 14px;
   --font-size-small: 16px;
   --font-size-body: 18px;
 
@@ -559,7 +560,9 @@ button {
 .footer-nav h2 {
   margin: 0;
   color: var(--color-text-footer);
-  font-size: var(--font-size-small);
+}
+.footer-nav :is(h2, a) {
+  font-size: var(--font-size-caption);
 }
 .footer-links {
   display: flex;
@@ -571,6 +574,20 @@ button {
 .footer-links a {
   display: inline-block;
   padding: var(--space-helper) 0;
+}
+@media (pointer: fine) {
+  .footer-nav a {
+    min-height: 0;
+    padding-block: 0;
+  }
+}
+@media (pointer: coarse) {
+  .footer-nav .footer-links {
+    row-gap: 0;
+  }
+  .footer-nav h2 {
+    margin-bottom: var(--space-sibling);
+  }
 }
 .footer-links a:is(:hover, :focus-visible),
 .text-link:is(:hover, :focus-visible),
@@ -2931,8 +2948,7 @@ a.contact-channel:hover {
 .article-page-layout > .container,
 .site-header,
 .site-footer,
-.hero-profile,
-.home-index {
+.hero-profile {
   background-color: var(--glass-panel);
   border: 1px solid var(--glass-edge);
   border-top-color: var(--glass-highlight);
@@ -2948,8 +2964,7 @@ a.contact-channel:hover {
 .article-page-layout > .container,
 .site-header,
 .site-footer,
-.hero-profile,
-.home-index {
+.hero-profile {
   -webkit-backdrop-filter: var(--glass-filter);
   backdrop-filter: var(--glass-filter);
 }
