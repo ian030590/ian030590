@@ -50,16 +50,16 @@
   --color-focus-ring: #125d91;
   --color-status-error: #9c2b20;
   --color-shadow: 0 12px 32px rgb(11 63 115 / 12%);
-  --light-sky: #6fa8dc82;
-  --light-leaf: #9cc7a496;
-  --light-dawn: #f2c87988;
+  --light-sky: #6fa8dcc4;
+  --light-leaf: #9cc7a4c2;
+  --light-dawn: #f2c879b8;
+  --glass-panel: rgb(255 255 255 / 66%);
+  --glass-action: rgb(11 63 115 / 94%);
   --glass-reading: rgb(255 255 255 / 90%);
-  --glass-chrome: rgb(245 251 253 / 86%);
+  --glass-chrome: rgb(245 251 253 / 78%);
   --glass-control: rgb(255 255 255 / 32%);
-  --glass-edge: rgb(83 117 135 / 38%);
+  --glass-edge: rgb(255 255 255 / 45%);
   --glass-highlight: rgb(255 255 255 / 90%);
-  --flute-reflection: rgb(255 255 255 / 50%);
-  --flute-shade: rgb(11 63 115 / 14%);
 
   --color-bg-surface-elevated: var(--color-bg-surface);
   --color-bg-placeholder: var(--color-bg-surface-subtle);
@@ -72,10 +72,7 @@
   --color-action-secondary-text: var(--accent);
   --color-action-secondary-hover: var(--accent-soft);
   --color-shadow-hover: var(--color-shadow);
-  --glass-filter: blur(20px) saturate(150%);
-  --glass-flutes: repeating-linear-gradient(90deg,
-    var(--flute-shade) 0, var(--flute-reflection) 2px,
-    var(--flute-reflection) 3px, transparent 7px, var(--flute-shade) 11px 12px);
+  --glass-filter: blur(20px) saturate(170%);
   --panel-space: 48px;
   --bg: var(--color-bg-canvas);
   --surface: var(--color-bg-surface);
@@ -114,13 +111,13 @@
   --light-sky: #467ab4c9;
   --light-leaf: #518b68c7;
   --light-dawn: #bc884ecc;
+  --glass-panel: rgb(15 33 48 / 64%);
+  --glass-action: rgb(34 87 134 / 94%);
   --glass-reading: rgb(15 33 48 / 92%);
-  --glass-chrome: rgb(20 40 56 / 90%);
+  --glass-chrome: rgb(20 40 56 / 82%);
   --glass-control: rgb(130 170 196 / 10%);
-  --glass-edge: rgb(151 188 205 / 32%);
-  --glass-highlight: rgb(202 227 239 / 49%);
-  --flute-reflection: rgb(255 255 255 / 14%);
-  --flute-shade: rgb(0 0 0 / 25%);
+  --glass-edge: rgb(255 255 255 / 16%);
+  --glass-highlight: rgb(255 255 255 / 38%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -147,13 +144,13 @@
     --light-sky: #467ab4c9;
     --light-leaf: #518b68c7;
     --light-dawn: #bc884ecc;
+    --glass-panel: rgb(15 33 48 / 64%);
+    --glass-action: rgb(34 87 134 / 94%);
     --glass-reading: rgb(15 33 48 / 92%);
-    --glass-chrome: rgb(20 40 56 / 90%);
+    --glass-chrome: rgb(20 40 56 / 82%);
     --glass-control: rgb(130 170 196 / 10%);
-    --glass-edge: rgb(151 188 205 / 32%);
-    --glass-highlight: rgb(202 227 239 / 49%);
-    --flute-reflection: rgb(255 255 255 / 14%);
-    --flute-shade: rgb(0 0 0 / 25%);
+    --glass-edge: rgb(255 255 255 / 16%);
+    --glass-highlight: rgb(255 255 255 / 38%);
   }
 }
 
@@ -344,9 +341,9 @@ html:not(.js) .js-only {
 }
 .nav-link.active,
 .mobile-panel a[aria-current="page"] {
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--glass-edge);
   font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .nav-link:hover,
 .mobile-panel a:hover {
@@ -529,9 +526,9 @@ html:not(.js) .js-only {
 }
 
 .site-footer {
-  border-radius: 0;
+  width: min(1248px, calc(100% - 32px));
   color: var(--color-text-footer);
-  margin-top: auto;
+  margin: auto auto 16px;
   padding: 48px 0;
 }
 .footer-grid {
@@ -984,6 +981,7 @@ html:not(.js) .js-only {
 
 .article-pagination {
   margin-top: 32px;
+  padding: 16px;
   text-align: center;
 }
 
@@ -1366,7 +1364,7 @@ html:not(.js) .js-only {
 }
 
 .tag-filter-btn.active .tag-count {
-  background: rgb(0 0 0 / 16%);
+  background: var(--primary-strong);
   color: var(--color-action-primary-text);
 }
 
@@ -2493,7 +2491,7 @@ a.prev-next-card:hover {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: var(--primary);
+  background: var(--glass-action);
   color: #ffffff !important;
   border: 1px solid var(--primary);
   border-top-color: var(--color-border-strong);
@@ -2897,26 +2895,28 @@ a.contact-channel:hover {
   }
 }
 
-/* Reading surfaces share a rim and a clear top edge. List cards use the same
-   material without allocating a separate backdrop filter for each record. */
+/* The article grid shares one backdrop filter across its cards. */
 .glass-panel,
 .project-group,
 .article-card,
+.article-pagination,
 .article-page-layout > .container,
 .site-header,
 .site-footer,
 .hero-profile,
 .home-index {
-  background-color: var(--glass-reading);
+  background-color: var(--glass-panel);
   border: 1px solid var(--glass-edge);
   border-top-color: var(--glass-highlight);
+  border-left-color: var(--glass-highlight);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
 
 .glass-panel,
 .project-group,
-.article-card--featured,
+.articles-grid,
+.article-pagination,
 .article-page-layout > .container,
 .site-header,
 .site-footer,
@@ -2926,22 +2926,17 @@ a.contact-channel:hover {
   backdrop-filter: var(--glass-filter);
 }
 
-.site-header,
-.site-footer,
-.hero-profile,
-.home-index {
+/* The sticky header may cross images as the page scrolls. */
+.site-header {
   background-color: var(--glass-chrome);
-  background-image: var(--glass-flutes);
 }
 
-.hero-profile {
-  background-color: var(--glass-control);
-}
-
-.site-footer {
-  border-radius: 0;
-  border-inline: 0;
-  padding-block: 48px;
+.article-page-layout > .container,
+.reading-panel,
+.policy-content,
+.sponsor-details,
+.contact-sidebar {
+  background-color: var(--glass-reading);
 }
 
 .glass-panel,
@@ -3030,6 +3025,7 @@ a.contact-channel:hover {
 }
 
 #articles-status:not(:empty),
+.projects-status:not(:empty),
 #article-content > .empty-state,
 .projects-grid > .empty-state {
   margin: 0 0 16px;
@@ -3195,6 +3191,8 @@ a[href], button:enabled, select:enabled, summary, label[for] {
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   body {
+    --glass-panel: var(--surface);
+    --glass-action: var(--primary);
     --glass-reading: var(--surface);
     --glass-chrome: var(--surface-soft);
     --glass-control: var(--surface);
@@ -3204,6 +3202,8 @@ a[href], button:enabled, select:enabled, summary, label[for] {
 @media (prefers-reduced-transparency: reduce) {
   body {
     --glass-filter: none;
+    --glass-panel: var(--surface);
+    --glass-action: var(--primary);
     --glass-reading: var(--surface);
     --glass-chrome: var(--surface-soft);
     --glass-control: var(--surface);

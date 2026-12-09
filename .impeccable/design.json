@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T01:50:46.782Z",
+  "generatedAt": "2026-12-09T02:05:56.222Z",
   "title": "Design System: 蔡泓恩｜職能治療師",
   "extensions": {
     "colorMeta": {
@@ -262,46 +262,76 @@
       "light-sky": {
         "role": "secondary",
         "displayName": "天空光",
-        "canonical": "#6fa8dc82",
+        "canonical": "#6fa8dcc4",
         "tonalRamp": [
-          "oklch(15% 0.032 247.1 / 51%)",
-          "oklch(26% 0.056 247.1 / 51%)",
-          "oklch(38% 0.082 247.1 / 51%)",
-          "oklch(49% 0.097 247.1 / 51%)",
-          "oklch(61% 0.084 247.1 / 51%)",
-          "oklch(72% 0.060 247.1 / 51%)",
-          "oklch(84% 0.035 247.1 / 51%)",
-          "oklch(95% 0.011 247.1 / 51%)"
+          "oklch(15% 0.032 247.1 / 77%)",
+          "oklch(26% 0.056 247.1 / 77%)",
+          "oklch(38% 0.082 247.1 / 77%)",
+          "oklch(49% 0.097 247.1 / 77%)",
+          "oklch(61% 0.084 247.1 / 77%)",
+          "oklch(72% 0.060 247.1 / 77%)",
+          "oklch(84% 0.035 247.1 / 77%)",
+          "oklch(95% 0.011 247.1 / 77%)"
         ]
       },
       "light-leaf": {
         "role": "secondary",
         "displayName": "葉綠光",
-        "canonical": "#9cc7a496",
+        "canonical": "#9cc7a4c2",
         "tonalRamp": [
-          "oklch(15% 0.022 150.2 / 59%)",
-          "oklch(26% 0.039 150.2 / 59%)",
-          "oklch(38% 0.057 150.2 / 59%)",
-          "oklch(49% 0.067 150.2 / 59%)",
-          "oklch(61% 0.058 150.2 / 59%)",
-          "oklch(72% 0.042 150.2 / 59%)",
-          "oklch(84% 0.024 150.2 / 59%)",
-          "oklch(95% 0.007 150.2 / 59%)"
+          "oklch(15% 0.022 150.2 / 76%)",
+          "oklch(26% 0.039 150.2 / 76%)",
+          "oklch(38% 0.057 150.2 / 76%)",
+          "oklch(49% 0.067 150.2 / 76%)",
+          "oklch(61% 0.058 150.2 / 76%)",
+          "oklch(72% 0.042 150.2 / 76%)",
+          "oklch(84% 0.024 150.2 / 76%)",
+          "oklch(95% 0.007 150.2 / 76%)"
         ]
       },
       "light-dawn": {
         "role": "secondary",
         "displayName": "晨曦光",
-        "canonical": "#f2c87988",
+        "canonical": "#f2c879b8",
         "tonalRamp": [
-          "oklch(15% 0.036 82.2 / 53%)",
-          "oklch(26% 0.063 82.2 / 53%)",
-          "oklch(38% 0.092 82.2 / 53%)",
-          "oklch(49% 0.109 82.2 / 53%)",
-          "oklch(61% 0.094 82.2 / 53%)",
-          "oklch(72% 0.068 82.2 / 53%)",
-          "oklch(84% 0.039 82.2 / 53%)",
-          "oklch(95% 0.012 82.2 / 53%)"
+          "oklch(15% 0.036 82.2 / 72%)",
+          "oklch(26% 0.063 82.2 / 72%)",
+          "oklch(38% 0.092 82.2 / 72%)",
+          "oklch(49% 0.109 82.2 / 72%)",
+          "oklch(61% 0.094 82.2 / 72%)",
+          "oklch(72% 0.068 82.2 / 72%)",
+          "oklch(84% 0.039 82.2 / 72%)",
+          "oklch(95% 0.012 82.2 / 72%)"
+        ]
+      },
+      "glass-panel": {
+        "role": "neutral",
+        "displayName": "一般磨砂面板",
+        "canonical": "rgb(255 255 255 / 66%)",
+        "tonalRamp": [
+          "oklch(15% 0.000 0.0 / 66%)",
+          "oklch(26% 0.000 0.0 / 66%)",
+          "oklch(38% 0.000 0.0 / 66%)",
+          "oklch(49% 0.000 0.0 / 66%)",
+          "oklch(61% 0.000 0.0 / 66%)",
+          "oklch(72% 0.000 0.0 / 66%)",
+          "oklch(84% 0.000 0.0 / 66%)",
+          "oklch(95% 0.000 0.0 / 66%)"
+        ]
+      },
+      "glass-action": {
+        "role": "primary",
+        "displayName": "主要按鈕玻璃底",
+        "canonical": "rgb(11 63 115 / 94%)",
+        "tonalRamp": [
+          "#00162bf0",
+          "#002646f0",
+          "#003864f0",
+          "#064c86f0",
+          "#0f6cbdf0",
+          "#529debf0",
+          "#bedbfef0",
+          "#eff6fff0"
         ]
       },
       "glass-reading": {
@@ -322,21 +352,21 @@
       "glass-chrome": {
         "role": "neutral",
         "displayName": "導覽玻璃底",
-        "canonical": "rgb(245 251 253 / 86%)",
+        "canonical": "rgb(245 251 253 / 78%)",
         "tonalRamp": [
-          "oklch(15% 0.002 219.6 / 86%)",
-          "oklch(26% 0.004 219.6 / 86%)",
-          "oklch(38% 0.006 219.6 / 86%)",
-          "oklch(49% 0.007 219.6 / 86%)",
-          "oklch(61% 0.006 219.6 / 86%)",
-          "oklch(72% 0.004 219.6 / 86%)",
-          "oklch(84% 0.002 219.6 / 86%)",
-          "oklch(95% 0.001 219.6 / 86%)"
+          "oklch(15% 0.002 219.6 / 78%)",
+          "oklch(26% 0.004 219.6 / 78%)",
+          "oklch(38% 0.006 219.6 / 78%)",
+          "oklch(49% 0.007 219.6 / 78%)",
+          "oklch(61% 0.006 219.6 / 78%)",
+          "oklch(72% 0.004 219.6 / 78%)",
+          "oklch(84% 0.002 219.6 / 78%)",
+          "oklch(95% 0.001 219.6 / 78%)"
         ]
       },
       "glass-control": {
         "role": "neutral",
-        "displayName": "透光控制項與相框",
+        "displayName": "透明控制項",
         "canonical": "rgb(255 255 255 / 32%)",
         "tonalRamp": [
           "oklch(15% 0.000 0.0 / 32%)",
@@ -352,21 +382,21 @@
       "glass-edge": {
         "role": "neutral",
         "displayName": "玻璃邊緣",
-        "canonical": "rgb(83 117 135 / 38%)",
+        "canonical": "rgb(255 255 255 / 45%)",
         "tonalRamp": [
-          "oklch(15% 0.016 231.9 / 38%)",
-          "oklch(26% 0.028 231.9 / 38%)",
-          "oklch(38% 0.040 231.9 / 38%)",
-          "oklch(49% 0.048 231.9 / 38%)",
-          "oklch(61% 0.042 231.9 / 38%)",
-          "oklch(72% 0.030 231.9 / 38%)",
-          "oklch(84% 0.017 231.9 / 38%)",
-          "oklch(95% 0.005 231.9 / 38%)"
+          "oklch(15% 0.000 0.0 / 45%)",
+          "oklch(26% 0.000 0.0 / 45%)",
+          "oklch(38% 0.000 0.0 / 45%)",
+          "oklch(49% 0.000 0.0 / 45%)",
+          "oklch(61% 0.000 0.0 / 45%)",
+          "oklch(72% 0.000 0.0 / 45%)",
+          "oklch(84% 0.000 0.0 / 45%)",
+          "oklch(95% 0.000 0.0 / 45%)"
         ]
       },
       "glass-highlight": {
         "role": "neutral",
-        "displayName": "玻璃頂緣",
+        "displayName": "玻璃上緣與左緣",
         "canonical": "rgb(255 255 255 / 90%)",
         "tonalRamp": [
           "oklch(15% 0.000 0.0 / 90%)",
@@ -377,36 +407,6 @@
           "oklch(72% 0.000 0.0 / 90%)",
           "oklch(84% 0.000 0.0 / 90%)",
           "oklch(95% 0.000 0.0 / 90%)"
-        ]
-      },
-      "flute-reflection": {
-        "role": "neutral",
-        "displayName": "直紋亮面",
-        "canonical": "rgb(255 255 255 / 50%)",
-        "tonalRamp": [
-          "oklch(15% 0.000 0.0 / 50%)",
-          "oklch(26% 0.000 0.0 / 50%)",
-          "oklch(38% 0.000 0.0 / 50%)",
-          "oklch(49% 0.000 0.0 / 50%)",
-          "oklch(61% 0.000 0.0 / 50%)",
-          "oklch(72% 0.000 0.0 / 50%)",
-          "oklch(84% 0.000 0.0 / 50%)",
-          "oklch(95% 0.000 0.0 / 50%)"
-        ]
-      },
-      "flute-shade": {
-        "role": "neutral",
-        "displayName": "直紋暗緣",
-        "canonical": "rgb(11 63 115 / 14%)",
-        "tonalRamp": [
-          "oklch(15% 0.034 253.1 / 14%)",
-          "oklch(26% 0.060 253.1 / 14%)",
-          "oklch(38% 0.087 253.1 / 14%)",
-          "oklch(49% 0.103 253.1 / 14%)",
-          "oklch(61% 0.090 253.1 / 14%)",
-          "oklch(72% 0.064 253.1 / 14%)",
-          "oklch(84% 0.037 253.1 / 14%)",
-          "oklch(95% 0.011 253.1 / 14%)"
         ]
       },
       "dark-primary": {
@@ -709,6 +709,36 @@
           "oklch(95% 0.011 67.7 / 80%)"
         ]
       },
+      "dark-glass-panel": {
+        "role": "neutral",
+        "displayName": "深色・一般磨砂面板",
+        "canonical": "rgb(15 33 48 / 64%)",
+        "tonalRamp": [
+          "oklch(15% 0.013 245.4 / 64%)",
+          "oklch(26% 0.022 245.4 / 64%)",
+          "oklch(38% 0.032 245.4 / 64%)",
+          "oklch(49% 0.038 245.4 / 64%)",
+          "oklch(61% 0.033 245.4 / 64%)",
+          "oklch(72% 0.023 245.4 / 64%)",
+          "oklch(84% 0.013 245.4 / 64%)",
+          "oklch(95% 0.004 245.4 / 64%)"
+        ]
+      },
+      "dark-glass-action": {
+        "role": "primary",
+        "displayName": "深色・主要按鈕玻璃底",
+        "canonical": "rgb(34 87 134 / 94%)",
+        "tonalRamp": [
+          "#00162bf0",
+          "#002646f0",
+          "#003864f0",
+          "#064c86f0",
+          "#0f6cbdf0",
+          "#529debf0",
+          "#bedbfef0",
+          "#eff6fff0"
+        ]
+      },
       "dark-glass-reading": {
         "role": "neutral",
         "displayName": "深色・磨砂閱讀面",
@@ -727,21 +757,21 @@
       "dark-glass-chrome": {
         "role": "neutral",
         "displayName": "深色・導覽玻璃底",
-        "canonical": "rgb(20 40 56 / 90%)",
+        "canonical": "rgb(20 40 56 / 82%)",
         "tonalRamp": [
-          "oklch(15% 0.013 244.2 / 90%)",
-          "oklch(26% 0.023 244.2 / 90%)",
-          "oklch(38% 0.034 244.2 / 90%)",
-          "oklch(49% 0.040 244.2 / 90%)",
-          "oklch(61% 0.034 244.2 / 90%)",
-          "oklch(72% 0.025 244.2 / 90%)",
-          "oklch(84% 0.014 244.2 / 90%)",
-          "oklch(95% 0.004 244.2 / 90%)"
+          "oklch(15% 0.013 244.2 / 82%)",
+          "oklch(26% 0.023 244.2 / 82%)",
+          "oklch(38% 0.034 244.2 / 82%)",
+          "oklch(49% 0.040 244.2 / 82%)",
+          "oklch(61% 0.034 244.2 / 82%)",
+          "oklch(72% 0.025 244.2 / 82%)",
+          "oklch(84% 0.014 244.2 / 82%)",
+          "oklch(95% 0.004 244.2 / 82%)"
         ]
       },
       "dark-glass-control": {
         "role": "neutral",
-        "displayName": "深色・透光控制項與相框",
+        "displayName": "深色・透明控制項",
         "canonical": "rgb(130 170 196 / 10%)",
         "tonalRamp": [
           "oklch(15% 0.019 237.1 / 10%)",
@@ -757,61 +787,31 @@
       "dark-glass-edge": {
         "role": "neutral",
         "displayName": "深色・玻璃邊緣",
-        "canonical": "rgb(151 188 205 / 32%)",
+        "canonical": "rgb(255 255 255 / 16%)",
         "tonalRamp": [
-          "oklch(15% 0.016 227.6 / 32%)",
-          "oklch(26% 0.027 227.6 / 32%)",
-          "oklch(38% 0.039 227.6 / 32%)",
-          "oklch(49% 0.047 227.6 / 32%)",
-          "oklch(61% 0.040 227.6 / 32%)",
-          "oklch(72% 0.029 227.6 / 32%)",
-          "oklch(84% 0.017 227.6 / 32%)",
-          "oklch(95% 0.005 227.6 / 32%)"
+          "oklch(15% 0.000 0.0 / 16%)",
+          "oklch(26% 0.000 0.0 / 16%)",
+          "oklch(38% 0.000 0.0 / 16%)",
+          "oklch(49% 0.000 0.0 / 16%)",
+          "oklch(61% 0.000 0.0 / 16%)",
+          "oklch(72% 0.000 0.0 / 16%)",
+          "oklch(84% 0.000 0.0 / 16%)",
+          "oklch(95% 0.000 0.0 / 16%)"
         ]
       },
       "dark-glass-highlight": {
         "role": "neutral",
-        "displayName": "深色・玻璃頂緣",
-        "canonical": "rgb(202 227 239 / 49%)",
+        "displayName": "深色・玻璃上緣與左緣",
+        "canonical": "rgb(255 255 255 / 38%)",
         "tonalRamp": [
-          "oklch(15% 0.010 228.2 / 49%)",
-          "oklch(26% 0.018 228.2 / 49%)",
-          "oklch(38% 0.026 228.2 / 49%)",
-          "oklch(49% 0.031 228.2 / 49%)",
-          "oklch(61% 0.027 228.2 / 49%)",
-          "oklch(72% 0.019 228.2 / 49%)",
-          "oklch(84% 0.011 228.2 / 49%)",
-          "oklch(95% 0.003 228.2 / 49%)"
-        ]
-      },
-      "dark-flute-reflection": {
-        "role": "neutral",
-        "displayName": "深色・直紋亮面",
-        "canonical": "rgb(255 255 255 / 14%)",
-        "tonalRamp": [
-          "oklch(15% 0.000 0.0 / 14%)",
-          "oklch(26% 0.000 0.0 / 14%)",
-          "oklch(38% 0.000 0.0 / 14%)",
-          "oklch(49% 0.000 0.0 / 14%)",
-          "oklch(61% 0.000 0.0 / 14%)",
-          "oklch(72% 0.000 0.0 / 14%)",
-          "oklch(84% 0.000 0.0 / 14%)",
-          "oklch(95% 0.000 0.0 / 14%)"
-        ]
-      },
-      "dark-flute-shade": {
-        "role": "neutral",
-        "displayName": "深色・直紋暗緣",
-        "canonical": "rgb(0 0 0 / 25%)",
-        "tonalRamp": [
-          "oklch(15% 0.000 0.0 / 25%)",
-          "oklch(26% 0.000 0.0 / 25%)",
-          "oklch(38% 0.000 0.0 / 25%)",
-          "oklch(49% 0.000 0.0 / 25%)",
-          "oklch(61% 0.000 0.0 / 25%)",
-          "oklch(72% 0.000 0.0 / 25%)",
-          "oklch(84% 0.000 0.0 / 25%)",
-          "oklch(95% 0.000 0.0 / 25%)"
+          "oklch(15% 0.000 0.0 / 38%)",
+          "oklch(26% 0.000 0.0 / 38%)",
+          "oklch(38% 0.000 0.0 / 38%)",
+          "oklch(49% 0.000 0.0 / 38%)",
+          "oklch(61% 0.000 0.0 / 38%)",
+          "oklch(72% 0.000 0.0 / 38%)",
+          "oklch(84% 0.000 0.0 / 38%)",
+          "oklch(95% 0.000 0.0 / 38%)"
         ]
       },
       "on-primary": {
@@ -997,11 +997,6 @@
         "name": "button-highlight",
         "value": "inset 0 1px 0 rgb(255 255 255 / 20%)",
         "purpose": "主要按鈕的頂緣反光。"
-      },
-      {
-        "name": "current-navigation",
-        "value": "inset 0 0 0 1px var(--glass-edge)",
-        "purpose": "標示目前開啟的導覽項目。"
       }
     ],
     "materials": [
@@ -1014,14 +1009,8 @@
       {
         "name": "frosted-glass",
         "property": "backdrop-filter",
-        "value": "blur(20px) saturate(150%)",
-        "purpose": "僅對面板背後的畫面套用濾鏡，淺、深色閱讀底分別為 90% 與 92% 不透明。"
-      },
-      {
-        "name": "reeded-glass",
-        "property": "background-image",
-        "value": "repeating-linear-gradient(90deg, var(--flute-shade) 0, var(--flute-reflection) 2px, var(--flute-reflection) 3px, transparent 7px, var(--flute-shade) 11px 12px)",
-        "purpose": "12px 直紋限於頁首、相框、章節導覽與頁尾，實色退回樣式保留紋理。"
+        "value": "blur(20px) saturate(170%)",
+        "purpose": "平滑玻璃表面。一般面板的淺、深色不透明度為 66% 與 64%，長文閱讀板為 90% 與 92%。"
       }
     ],
     "motion": [
@@ -1089,7 +1078,7 @@
       "refersTo": "button-primary",
       "description": "通往目前區段的主要目的地。",
       "html": "<a class=\"ds-primary\" href=\"/blog\">閱讀專業文章</a>",
-      "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 24px; border: 1px solid var(--primary, #0b3f73); border-top-color: var(--color-border-strong, #607b8b); border-radius: 9px; background: var(--primary, #0b3f73); color: var(--color-action-primary-text, #fff); box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%); font: 700 16px/1.4 \"Noto Sans TC\", sans-serif; text-decoration: none; transition: background 0.2s ease-out; }\n.ds-primary:hover { background: var(--primary-strong, #062e56); }\n.ds-primary:focus-visible { outline: 3px solid var(--color-focus-ring, #125d91); outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .ds-primary { transition: none; } }"
+      "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 24px; border: 1px solid var(--primary, #0b3f73); border-top-color: var(--color-border-strong, #607b8b); border-radius: 9px; background: var(--glass-action, rgb(11 63 115 / 94%)); color: var(--color-action-primary-text, #fff); box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%); font: 700 16px/1.4 \"Noto Sans TC\", sans-serif; text-decoration: none; transition: background 0.2s ease-out; }\n.ds-primary:hover { background: var(--primary-strong, #062e56); }\n.ds-primary:focus-visible { outline: 3px solid var(--color-focus-ring, #125d91); outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .ds-primary { transition: none; } }\n@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ds-primary:not(:hover) { background: var(--primary, #0b3f73); } }\n@media (prefers-reduced-transparency: reduce) { .ds-primary:not(:hover) { background: var(--primary, #0b3f73); } }"
     },
     {
       "name": "Secondary Button",
@@ -1116,20 +1105,20 @@
       "css": ".ds-field { display: grid; gap: 8px; color: var(--ink, #162e40); font: 600 16px/1.75 \"Noto Sans TC\", sans-serif; }\n.ds-field input { min-height: 46px; padding: 8px 16px; border: 1px solid var(--color-border-strong, #607b8b); border-radius: 8px; background-color: var(--surface, #f8fbfe); color: var(--ink, #162e40); font: 400 18px/1.75 \"Noto Sans TC\", sans-serif; }\n.ds-field input::placeholder { color: var(--color-text-muted, #445b6d); }\n.ds-field input:focus { border-color: var(--color-focus-ring, #125d91); outline: 2px solid var(--color-focus-ring, #125d91); outline-offset: 1px; }"
     },
     {
-      "name": "Reeded Navigation",
+      "name": "Glass Navigation",
       "kind": "nav",
       "refersTo": "navigation",
-      "description": "頁首導覽的長虹玻璃底與當前頁面標示。",
+      "description": "頁首導覽使用半透明底，以底線和字重標示當前頁面。",
       "html": "<nav class=\"ds-nav\" aria-label=\"主要導覽\"><a href=\"/\" aria-current=\"page\">首頁</a><a href=\"/projects\">開源專案</a><a href=\"/blog\">專業文章</a></nav>",
-      "css": ".ds-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 24px; min-height: 72px; background-color: var(--glass-chrome, rgb(245 251 253 / 86%)); background-image: var(--glass-flutes, repeating-linear-gradient(90deg, var(--flute-shade, rgb(11 63 115 / 14%)) 0, var(--flute-reflection, rgb(255 255 255 / 50%)) 2px, var(--flute-reflection, rgb(255 255 255 / 50%)) 3px, transparent 7px, var(--flute-shade, rgb(11 63 115 / 14%)) 11px 12px)); border: 1px solid var(--glass-edge, rgb(83 117 135 / 38%)); border-top-color: var(--glass-highlight, rgb(255 255 255 / 90%)); border-radius: var(--radius, 20px); box-shadow: var(--shadow, 0 12px 32px rgb(11 63 115 / 12%)); -webkit-backdrop-filter: var(--glass-filter, blur(20px) saturate(150%)); backdrop-filter: var(--glass-filter, blur(20px) saturate(150%)); }\n.ds-nav a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding: 8px 16px; border-radius: 8px; color: var(--muted, #394e60); font: 500 18px/1.75 \"Noto Sans TC\", sans-serif; text-decoration: none; transition: color 160ms ease-out; }\n.ds-nav a[aria-current=\"page\"] { background: var(--surface, #f8fbfe); box-shadow: inset 0 0 0 1px var(--glass-edge, rgb(83 117 135 / 38%)); color: var(--accent, #0b3f73); font-weight: 700; }\n.ds-nav a:hover { color: var(--accent, #0b3f73); text-decoration: underline; text-underline-offset: 4px; }\n.ds-nav a:focus-visible { outline: 3px solid var(--color-focus-ring, #125d91); outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .ds-nav a { transition: none; } }\n@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ds-nav { background-color: var(--surface-soft, #e8f0f5); } }\n@media (prefers-reduced-transparency: reduce) { .ds-nav { background-color: var(--surface-soft, #e8f0f5); -webkit-backdrop-filter: none; backdrop-filter: none; } }"
+      "css": ".ds-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 24px; min-height: 72px; background-color: var(--glass-chrome, rgb(245 251 253 / 78%)); border: 1px solid var(--glass-edge, rgb(255 255 255 / 45%)); border-top-color: var(--glass-highlight, rgb(255 255 255 / 90%)); border-left-color: var(--glass-highlight, rgb(255 255 255 / 90%)); border-radius: var(--radius, 20px); box-shadow: var(--shadow, 0 12px 32px rgb(11 63 115 / 12%)); -webkit-backdrop-filter: var(--glass-filter, blur(20px) saturate(170%)); backdrop-filter: var(--glass-filter, blur(20px) saturate(170%)); }\n.ds-nav a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding: 8px 16px; border-radius: 8px; color: var(--muted, #394e60); font: 500 18px/1.75 \"Noto Sans TC\", sans-serif; text-decoration: none; transition: color 160ms ease-out; }\n.ds-nav a[aria-current=\"page\"] { text-decoration: underline; text-underline-offset: 4px; color: var(--accent, #0b3f73); font-weight: 700; }\n.ds-nav a:hover { color: var(--accent, #0b3f73); text-decoration: underline; text-underline-offset: 4px; }\n.ds-nav a:focus-visible { outline: 3px solid var(--color-focus-ring, #125d91); outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .ds-nav a { transition: none; } }\n@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ds-nav { background-color: var(--surface-soft, #e8f0f5); } }\n@media (prefers-reduced-transparency: reduce) { .ds-nav { background-color: var(--surface-soft, #e8f0f5); -webkit-backdrop-filter: none; backdrop-filter: none; } }"
     },
     {
       "name": "Frosted Reading Panel",
       "kind": "card",
       "refersTo": "reading-panel",
-      "description": "用於長文與獨立內容區的磨砂面板。",
-      "html": "<section class=\"ds-reading\"><h2>專業領域</h2><p>以視覺評估與日常活動需求為基礎，將臨床問題整理成研究與工具。</p></section>",
-      "css": ".ds-reading { padding: var(--panel-space, 48px); background-color: var(--glass-reading, rgb(255 255 255 / 90%)); color: var(--ink, #162e40); font: 400 18px/1.85 \"Noto Sans TC\", sans-serif; border: 1px solid var(--glass-edge, rgb(83 117 135 / 38%)); border-top-color: var(--glass-highlight, rgb(255 255 255 / 90%)); border-radius: var(--radius, 20px); box-shadow: var(--shadow, 0 12px 32px rgb(11 63 115 / 12%)); -webkit-backdrop-filter: var(--glass-filter, blur(20px) saturate(150%)); backdrop-filter: var(--glass-filter, blur(20px) saturate(150%)); }\n.ds-reading h2 { margin: 0 0 24px; font-size: clamp(28px, 3vw, 34px); line-height: 1.45; letter-spacing: -0.025em; } .ds-reading p { margin: 0; color: var(--muted, #394e60); }\n@media (max-width: 960px) { .ds-reading { padding: var(--panel-space, 32px); } } @media (max-width: 700px) { .ds-reading { padding: var(--panel-space, 24px); } }\n@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ds-reading { background-color: var(--surface, #f8fbfe); } }\n@media (prefers-reduced-transparency: reduce) { .ds-reading { background-color: var(--surface, #f8fbfe); -webkit-backdrop-filter: none; backdrop-filter: none; } }"
+      "description": "學術摘要與長文使用高不透明度的閱讀面板。",
+      "html": "<section class=\"ds-reading\"><h2>學術成果</h2><p>以臨床實務與復能需求為出發點，聚焦於雙眼視覺、深度知覺評估、低視能輔具處方與神經視覺損傷復健的實證研究。</p></section>",
+      "css": ".ds-reading { padding: var(--panel-space, 48px); background-color: var(--glass-reading, rgb(255 255 255 / 90%)); color: var(--ink, #162e40); font: 400 18px/1.85 \"Noto Sans TC\", sans-serif; border: 1px solid var(--glass-edge, rgb(255 255 255 / 45%)); border-top-color: var(--glass-highlight, rgb(255 255 255 / 90%)); border-left-color: var(--glass-highlight, rgb(255 255 255 / 90%)); border-radius: var(--radius, 20px); box-shadow: var(--shadow, 0 12px 32px rgb(11 63 115 / 12%)); -webkit-backdrop-filter: var(--glass-filter, blur(20px) saturate(170%)); backdrop-filter: var(--glass-filter, blur(20px) saturate(170%)); }\n.ds-reading h2 { margin: 0 0 24px; font-size: clamp(28px, 3vw, 34px); line-height: 1.45; letter-spacing: -0.025em; } .ds-reading p { margin: 0; color: var(--muted, #394e60); }\n@media (max-width: 960px) { .ds-reading { padding: var(--panel-space, 32px); } } @media (max-width: 700px) { .ds-reading { padding: var(--panel-space, 24px); } }\n@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ds-reading { background-color: var(--surface, #f8fbfe); } }\n@media (prefers-reduced-transparency: reduce) { .ds-reading { background-color: var(--surface, #f8fbfe); -webkit-backdrop-filter: none; backdrop-filter: none; } }"
     },
     {
       "name": "Research Record",
@@ -1140,18 +1129,18 @@
     }
   ],
   "narrative": {
-    "northStar": "治療室的長虹條紋玻璃隔間",
-    "overview": "在治療室裡，隔間上的直紋讓人看得出玻璃的位置。網站沿用這個線索標示導覽列與相框。讀者從導覽走進一篇文章後，標題、圖說、內文與參考文獻都落在同一塊磨砂面板上，視線可以從段落一路移到 DOI 連結。\n\n首頁用本人照片介紹治療師，學術成果則列出題目、日期與作者。兩者都保留原本可辨識的細節。照片保持清晰，文字有足夠的字級、行距與對比，讀者放大頁面後仍能繼續閱讀。",
+    "northStar": "柔和彩光上的磨砂玻璃",
+    "overview": "首頁的介紹、照片和章節導覽共用一片固定的漸層背景。透過半透明卡片，讀者仍能看見背景的色彩。進入文章後，標題、圖說、內文與參考文獻放在同一塊接近實色的閱讀板上。\n\n首頁用本人照片介紹治療師，學術成果則列出題目、日期與作者。兩者都保留原本可辨識的細節。照片保持清晰，文字有足夠的字級、行距與對比，讀者放大頁面後仍能繼續閱讀。",
     "keyCharacteristics": [
       "天藍、葉綠與暖黃光分布在畫布上。切換深色主題時，三處光源轉成較深的藍、綠與琥珀色。",
-      "直紋標示導覽與照片邊緣。承載長文的磨砂板有平滑底色和明亮上緣。",
+      "面板表面平滑，以半透明白色細框、較亮的上緣與左緣，以及向下的柔和陰影標出邊界。",
       "使用 Noto Sans TC，以字級、字重與段落間距區分標題、正文和出處。",
       "淺色與深色主題共用語意 token。讀者可以自行選擇主題，也可以跟隨系統偏好。"
     ],
     "rules": [
       {
         "name": "The Action Is Not Text Rule",
-        "body": "按鈕填色取用 `--primary` 與 `--primary-strong`。連結及強調文字取用 `--accent`、`--color-text-accent` 或 `--color-text-accent-strong`，讓深色主題能獨立調整文字亮度。",
+        "body": "主按鈕取用 `--glass-action`，移入時使用 `--primary-strong`，實色備援使用 `--primary`。連結及強調文字取用 `--accent`、`--color-text-accent` 或 `--color-text-accent-strong`，讓深色主題能獨立調整文字亮度。",
         "section": "colors"
       },
       {
@@ -1171,12 +1160,7 @@
       },
       {
         "name": "The Reading Glass Rule",
-        "body": "長文底色的不透明度至少 90%，現行淺色面板為 90% 白色，深色面板為 92% 深藍色。面板的背景濾鏡為 `blur(20px) saturate(150%)`。一般文章列表卡片沿用底色與邊框，只有精選卡片另外套用背景濾鏡。",
-        "section": "elevation"
-      },
-      {
-        "name": "The Reeded Glass Rule",
-        "body": "直紋只用在頁首、首頁相框、章節導覽列與頁尾。每 12px 為一條凹槽，由暗緣過渡到窄亮面，再逐漸回到暗緣。正文、文章摘要和照片本身保持平滑清晰。",
+        "body": "文章、學術摘要、政策及較長的聯絡與贊助說明使用純色磨砂底。長文面板不透明度至少 90%，淺色主題為 90% 白色，深色主題為 92% 深藍色。",
         "section": "elevation"
       }
     ],
@@ -1189,7 +1173,7 @@
       "Do 讓互動目標至少 44px，並保留可見的鍵盤焦點。"
     ],
     "donts": [
-      "Don't 把條紋放在長文後方，或在每一筆清單項目上疊加背景模糊。",
+      "Don't 在內文背後放置圖樣，或對清單內每個項目單獨套用背景模糊。",
       "Don't 加入虛構數據、推薦語、裝飾性插圖或假按鈕。",
       "Don't 用縮小字級解決窄螢幕排版。",
       "Don't 為了樣式調整改寫 `content/` 內未被指名的文章。",

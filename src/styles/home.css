@@ -92,7 +92,7 @@
   grid-template-rows: minmax(0, 1fr) auto;
   min-width: 0;
   margin: 0;
-  padding: 32px;
+  padding: 16px;
 }
 
 .portrait {
@@ -114,11 +114,7 @@
 }
 
 .hero-profile figcaption {
-  justify-self: start;
-  margin-top: 16px;
-  padding-inline: 8px;
-  border-radius: 4px;
-  background-color: var(--glass-reading);
+  margin-top: 8px;
   color: var(--ink);
   font-size: var(--font-size-small);
   font-weight: 600;
@@ -492,10 +488,6 @@
     padding: 24px;
   }
 
-  .hero-profile {
-    padding: 16px;
-  }
-
   .portrait {
     aspect-ratio: 4 / 3;
     min-height: 0;
@@ -503,10 +495,6 @@
 
   .portrait img {
     object-position: center 28%;
-  }
-
-  .hero-profile figcaption {
-    margin-top: 8px;
   }
 
   .home-page .hero-actions {

@@ -19,16 +19,16 @@ colors:
   line-subtle: "#cedce2"
   line: "#b5c8d1"
   line-strong: "#607b8b"
-  light-sky: "#6fa8dc82"
-  light-leaf: "#9cc7a496"
-  light-dawn: "#f2c87988"
+  light-sky: "#6fa8dcc4"
+  light-leaf: "#9cc7a4c2"
+  light-dawn: "#f2c879b8"
+  glass-panel: "rgb(255 255 255 / 66%)"
+  glass-action: "rgb(11 63 115 / 94%)"
   glass-reading: "rgb(255 255 255 / 90%)"
-  glass-chrome: "rgb(245 251 253 / 86%)"
+  glass-chrome: "rgb(245 251 253 / 78%)"
   glass-control: "rgb(255 255 255 / 32%)"
-  glass-edge: "rgb(83 117 135 / 38%)"
+  glass-edge: "rgb(255 255 255 / 45%)"
   glass-highlight: "rgb(255 255 255 / 90%)"
-  flute-reflection: "rgb(255 255 255 / 50%)"
-  flute-shade: "rgb(11 63 115 / 14%)"
   dark-primary: "#225786"
   dark-primary-strong: "#286595"
   dark-link: "#acd5ff"
@@ -49,13 +49,13 @@ colors:
   dark-light-sky: "#467ab4c9"
   dark-light-leaf: "#518b68c7"
   dark-light-dawn: "#bc884ecc"
+  dark-glass-panel: "rgb(15 33 48 / 64%)"
+  dark-glass-action: "rgb(34 87 134 / 94%)"
   dark-glass-reading: "rgb(15 33 48 / 92%)"
-  dark-glass-chrome: "rgb(20 40 56 / 90%)"
+  dark-glass-chrome: "rgb(20 40 56 / 82%)"
   dark-glass-control: "rgb(130 170 196 / 10%)"
-  dark-glass-edge: "rgb(151 188 205 / 32%)"
-  dark-glass-highlight: "rgb(202 227 239 / 49%)"
-  dark-flute-reflection: "rgb(255 255 255 / 14%)"
-  dark-flute-shade: "rgb(0 0 0 / 25%)"
+  dark-glass-edge: "rgb(255 255 255 / 16%)"
+  dark-glass-highlight: "rgb(255 255 255 / 38%)"
   on-primary: "#fff"
   callout-warning-edge: "#e53e3e"
   callout-warning-fill: "rgba(229, 62, 62, 0.06)"
@@ -144,7 +144,7 @@ typography:
     fontWeight: 700
     lineHeight: 1.4
 rounded:
-  caption: "4px"
+  focus: "4px"
   series-row: "6px"
   sm: "8px"
   control: "9px"
@@ -161,7 +161,7 @@ spacing:
   wide: "72px"
 components:
   button-primary:
-    backgroundColor: "{colors.primary}"
+    backgroundColor: "{colors.glass-action}"
     textColor: "{colors.on-primary}"
     rounded: "{rounded.control}"
     typography: "{typography.action-label}"
@@ -201,7 +201,7 @@ components:
     textColor: "{colors.ink-secondary}"
     rounded: "{rounded.panel}"
   article-card:
-    backgroundColor: "{colors.glass-reading}"
+    backgroundColor: "{colors.glass-panel}"
     textColor: "{colors.ink}"
     rounded: "{rounded.panel}"
 ---
@@ -210,16 +210,16 @@ components:
 
 ## Overview
 
-**Creative North Star: "治療室的長虹條紋玻璃隔間"**
+**Creative North Star: "柔和彩光上的磨砂玻璃"**
 
-在治療室裡，隔間上的直紋讓人看得出玻璃的位置。網站沿用這個線索標示導覽列與相框。讀者從導覽走進一篇文章後，標題、圖說、內文與參考文獻都落在同一塊磨砂面板上，視線可以從段落一路移到 DOI 連結。
+首頁的介紹、照片和章節導覽共用一片固定的漸層背景。透過半透明卡片，讀者仍能看見背景的色彩。進入文章後，標題、圖說、內文與參考文獻放在同一塊接近實色的閱讀板上。
 
 首頁用本人照片介紹治療師，學術成果則列出題目、日期與作者。兩者都保留原本可辨識的細節。照片保持清晰，文字有足夠的字級、行距與對比，讀者放大頁面後仍能繼續閱讀。
 
 **Key Characteristics:**
 
 - 天藍、葉綠與暖黃光分布在畫布上。切換深色主題時，三處光源轉成較深的藍、綠與琥珀色。
-- 直紋標示導覽與照片邊緣。承載長文的磨砂板有平滑底色和明亮上緣。
+- 面板表面平滑，以半透明白色細框、較亮的上緣與左緣，以及向下的柔和陰影標出邊界。
 - 使用 Noto Sans TC，以字級、字重與段落間距區分標題、正文和出處。
 - 淺色與深色主題共用語意 token。讀者可以自行選擇主題，也可以跟隨系統偏好。
 
@@ -227,7 +227,7 @@ components:
 
 ### Primary
 
-主要按鈕使用實心墨藍與白字。文字連結在淺色主題也呈墨藍色，切到深色主題時轉為淺藍。表單錯誤訊息另有一組紅色文字。鍵盤焦點、文字選取範圍、插入點和捲軸各自引用對應的主題色。
+主要按鈕使用接近實色的墨藍底與白字。文字連結在淺色主題也呈墨藍色，切到深色主題時轉為淺藍。表單錯誤訊息另有一組紅色文字。鍵盤焦點、文字選取範圍、插入點和捲軸各自引用對應的主題色。
 
 ### Secondary
 
@@ -235,9 +235,9 @@ components:
 
 ### Neutral
 
-淺色用霧藍畫布與深藍灰字，深色用夜藍畫布與淺色字。正文使用主文字色，學經歷與文章說明使用次要文字色，輸入提示使用輔助文字色。欄位及作用中的導覽連結使用實色表面，細分隔線與欄位外框各有獨立色值。
+淺色用霧藍畫布與深藍灰字，深色用夜藍畫布與淺色字。正文使用主文字色，學經歷與文章說明使用次要文字色，輸入提示使用輔助文字色。欄位使用實色表面，細分隔線與欄位外框各有獨立色值。
 
-**The Action Is Not Text Rule.** 按鈕填色取用 `--primary` 與 `--primary-strong`。連結及強調文字取用 `--accent`、`--color-text-accent` 或 `--color-text-accent-strong`，讓深色主題能獨立調整文字亮度。
+**The Action Is Not Text Rule.** 主按鈕取用 `--glass-action`，移入時使用 `--primary-strong`，實色備援使用 `--primary`。連結及強調文字取用 `--accent`、`--color-text-accent` 或 `--color-text-accent-strong`，讓深色主題能獨立調整文字亮度。
 
 **The Frozen Callout Exception.** 既有文章提示框保留左側 5px 色線。警示、提醒與正向提示分別使用紅、橙、綠色及相應的淡底，這組色碼限於文章提示框。
 
@@ -267,23 +267,23 @@ components:
 
 ## Elevation & Depth
 
-遠處是固定的光場，最靠近讀者的是字和照片。控制項與相框可以透出較多背景色，承載段落的面板則提高不透明度。玻璃外緣有一圈 1px 邊框，頂邊較亮。外側陰影向下偏移 12px、模糊 32px，淺色主題用淡墨藍陰影，深色用較深的近黑色陰影。按鈕上緣的內側反光另計。
+一般卡片、照片外框、章節導覽與頁尾使用相同的半透明底，淺色主題為 66% 白色，深色主題為 64% 深藍色。黏在視窗上方的頁首可能經過照片，因此提高底色的不透明度至 78% 與 82%。面板使用 1px 半透明白邊，上緣與左緣較亮。陰影向下偏移 12px、模糊 32px。
 
-**The Reading Glass Rule.** 長文底色的不透明度至少 90%，現行淺色面板為 90% 白色，深色面板為 92% 深藍色。面板的背景濾鏡為 `blur(20px) saturate(150%)`。一般文章列表卡片沿用底色與邊框，只有精選卡片另外套用背景濾鏡。
+背景濾鏡為 `blur(20px) saturate(170%)`。它柔化面板後方的色彩，面板上的字、圖示與照片保持清晰。文章列表的卡片共用列表容器上的單一背景濾鏡。
 
-**The Reeded Glass Rule.** 直紋只用在頁首、首頁相框、章節導覽列與頁尾。每 12px 為一條凹槽，由暗緣過渡到窄亮面，再逐漸回到暗緣。正文、文章摘要和照片本身保持平滑清晰。
+**The Reading Glass Rule.** 文章、學術摘要、政策及較長的聯絡與贊助說明使用純色磨砂底。長文面板不透明度至少 90%，淺色主題為 90% 白色，深色主題為 92% 深藍色。
 
-瀏覽器缺少背景濾鏡時，閱讀板及控制項改用實色表面，導覽改用次要表面。讀者偏好降低透明度時，也採用實色並關閉模糊。兩種情況都保留直紋，因此仍可辨認導覽的位置。
+瀏覽器缺少背景濾鏡，或讀者選擇降低透明度時，卡片、按鈕及閱讀板改用對應的實色底，頁首採用次要表面色。降低透明度時也停用背景模糊。
 
 ## Shapes
 
-共用面板採 20px 圓角，橫跨全寬的頁尾保留直角。欄位和表格用 8px，主按鈕用 9px，次按鈕和照片內框用 10px。手機選單與狀態提示面板用 16px。相片名牌用 4px，系列導覽列用 6px，分類標籤則採全圓角。圓角所在的面板使用完整外框。既有文章提示框沿用上述左邊線例外。
+共用面板與頁尾採 20px 圓角。欄位和表格用 8px，主按鈕用 9px，次按鈕和照片內框用 10px。手機選單與狀態提示面板用 16px。首頁連結與展開控制項的焦點外框用 4px，系列導覽列用 6px，分類標籤則採全圓角。圓角所在的面板使用完整外框。既有文章提示框沿用上述左邊線例外。
 
 ## Components
 
 ### Buttons
 
-主按鈕標示當下可執行的動作，最小高度 48px，使用 16px 白字、700 字重及墨藍實底。滑鼠移入時切換互動底色，鍵盤聚焦時顯示 3px 焦點外框。次按鈕最小高度 44px，採透明度較高的底色、有對比的細外框及連結文字色。移入時，底色轉為標籤淡色。
+主按鈕標示當下可執行的動作，最小高度 48px，使用 16px 白字、700 字重及 94% 不透明的墨藍底。滑鼠移入時切換互動底色，鍵盤聚焦時顯示 3px 焦點外框。次按鈕最小高度 44px，採透明度較高的底色、有對比的細外框及連結文字色。移入時，底色轉為標籤淡色。
 
 ### Chips
 
@@ -299,11 +299,11 @@ components:
 
 ### Navigation
 
-頁首靠近視窗上緣，最寬 1248px。桌面導覽內容高 72px。700px 以下改為 64px，距視窗上緣 8px。當前頁面的連結加上實色底、內側細框和較粗字重。980px 以下使用選單按鈕。Astro 頁面以原生 popover 展開，靜態文章沿用既有選單。
+頁首靠近視窗上緣，最寬 1248px。桌面導覽內容高 72px。700px 以下改為 64px，距視窗上緣 8px。當前頁面的連結以底線和較粗字重標示。980px 以下使用選單按鈕。Astro 頁面以原生 popover 展開，靜態文章沿用既有選單。
 
 ### Portrait & Research Records
 
-照片外圈以較透光的控制項底色襯托直紋，桌面框寬 32px，手機為 16px。姓名圖說另有磨砂底，讓名字在亮處與暗處都能辨讀。條紋與背景濾鏡落在外框，照片本身保持清晰。
+照片四周保留 16px 的磨砂外框。姓名圖說直接排在照片下方，與照片相距 8px。
 
 學術紀錄使用原生 `details`，讀者可用鍵盤展開會議、作者與摘要。列高展開使用 160ms 的 ease-out，內容顯隱使用 200ms。選單與指標狀態也只在操作時變動。選擇減少動態時停用轉場。
 
@@ -320,7 +320,7 @@ components:
 
 ### Don't:
 
-- **Don't** 把條紋放在長文後方，或在每一筆清單項目上疊加背景模糊。
+- **Don't** 在內文背後放置圖樣，或對清單內每個項目單獨套用背景模糊。
 - **Don't** 加入虛構數據、推薦語、裝飾性插圖或假按鈕。
 - **Don't** 用縮小字級解決窄螢幕排版。
 - **Don't** 為了樣式調整改寫 `content/` 內未被指名的文章。
