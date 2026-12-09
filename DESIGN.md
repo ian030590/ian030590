@@ -23,8 +23,6 @@ colors:
   light-leaf: "#9cc7a4c2"
   light-dawn: "#f2c879b8"
   glass-panel: "rgb(255 255 255 / 66%)"
-  glass-action: "rgb(11 63 115 / 94%)"
-  glass-reading: "rgb(255 255 255 / 90%)"
   glass-chrome: "rgb(245 251 253 / 78%)"
   glass-control: "rgb(255 255 255 / 32%)"
   glass-edge: "rgb(255 255 255 / 45%)"
@@ -49,12 +47,10 @@ colors:
   dark-light-sky: "#467ab4c9"
   dark-light-leaf: "#518b68c7"
   dark-light-dawn: "#bc884ecc"
-  dark-glass-panel: "rgb(15 33 48 / 64%)"
-  dark-glass-action: "rgb(34 87 134 / 94%)"
-  dark-glass-reading: "rgb(15 33 48 / 92%)"
-  dark-glass-chrome: "rgb(20 40 56 / 82%)"
+  dark-glass-panel: "rgb(15 33 48 / 74%)"
+  dark-glass-chrome: "rgb(20 40 56 / 86%)"
   dark-glass-control: "rgb(130 170 196 / 10%)"
-  dark-glass-edge: "rgb(255 255 255 / 16%)"
+  dark-glass-edge: "rgb(255 255 255 / 26%)"
   dark-glass-highlight: "rgb(255 255 255 / 38%)"
   on-primary: "#fff"
   callout-warning-edge: "#e53e3e"
@@ -161,7 +157,7 @@ spacing:
   wide: "72px"
 components:
   button-primary:
-    backgroundColor: "{colors.glass-action}"
+    backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
     rounded: "{rounded.control}"
     typography: "{typography.action-label}"
@@ -171,13 +167,13 @@ components:
     backgroundColor: "{colors.primary-strong}"
     textColor: "{colors.on-primary}"
   button-secondary:
-    backgroundColor: "{colors.glass-control}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.link}"
     rounded: "{rounded.secondary}"
     padding: "8px 16px"
     height: "44px"
   button-secondary-hover:
-    backgroundColor: "{colors.badge-fill}"
+    backgroundColor: "{colors.surface-subtle}"
     textColor: "{colors.link-hover}"
   tag:
     backgroundColor: "{colors.badge-fill}"
@@ -192,7 +188,7 @@ components:
     padding: "8px 16px"
     height: "46px"
   reading-panel:
-    backgroundColor: "{colors.glass-reading}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.panel}"
     padding: "48px"
@@ -201,7 +197,7 @@ components:
     textColor: "{colors.ink-secondary}"
     rounded: "{rounded.panel}"
   article-card:
-    backgroundColor: "{colors.glass-panel}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.panel}"
 ---
@@ -210,16 +206,16 @@ components:
 
 ## Overview
 
-**Creative North Star: "柔和彩光上的磨砂玻璃"**
+**Creative North Star: "彩光襯托頁首，實色承載內文"**
 
-首頁的介紹、照片和章節導覽共用一片固定的漸層背景。透過半透明卡片，讀者仍能看見背景的色彩。進入文章後，標題、圖說、內文與參考文獻放在同一塊接近實色的閱讀板上。
+頁首與開場面板透出背景的天藍、葉綠與暖黃。往下閱讀時，卡片、清單與文章內文都有不透明底色。
 
 首頁用本人照片介紹治療師，學術成果則列出題目、日期與作者。兩者都保留原本可辨識的細節。照片保持清晰，文字有足夠的字級、行距與對比，讀者放大頁面後仍能繼續閱讀。
 
 **Key Characteristics:**
 
 - 天藍、葉綠與暖黃光分布在畫布上。切換深色主題時，三處光源轉成較深的藍、綠與琥珀色。
-- 面板表面平滑，以半透明白色細框、較亮的上緣與左緣，以及向下的柔和陰影標出邊界。
+- 玻璃面板的上緣與左緣較亮，實色面板以單色細框區分邊界。
 - 使用 Noto Sans TC，以字級、字重與段落間距區分標題、正文和出處。
 - 淺色與深色主題共用語意 token。讀者可以自行選擇主題，也可以跟隨系統偏好。
 
@@ -227,7 +223,7 @@ components:
 
 ### Primary
 
-主要按鈕使用接近實色的墨藍底與白字。文字連結在淺色主題也呈墨藍色，切到深色主題時轉為淺藍。表單錯誤訊息另有一組紅色文字。鍵盤焦點、文字選取範圍、插入點和捲軸各自引用對應的主題色。
+主要按鈕使用實色墨藍底與白字。文字連結在淺色主題也呈墨藍色，切到深色主題時轉為淺藍。表單錯誤訊息另有一組紅色文字。鍵盤焦點、文字選取範圍、插入點和捲軸各自引用對應的主題色。
 
 ### Secondary
 
@@ -237,7 +233,7 @@ components:
 
 淺色用霧藍畫布與深藍灰字，深色用夜藍畫布與淺色字。正文使用主文字色，學經歷與文章說明使用次要文字色，輸入提示使用輔助文字色。欄位使用實色表面，細分隔線與欄位外框各有獨立色值。
 
-**The Action Is Not Text Rule.** 主按鈕取用 `--glass-action`，移入時使用 `--primary-strong`，實色備援使用 `--primary`。連結及強調文字取用 `--accent`、`--color-text-accent` 或 `--color-text-accent-strong`，讓深色主題能獨立調整文字亮度。
+**The Action Is Not Text Rule.** 主按鈕取用 `--primary`，移入時使用 `--primary-strong`。連結及強調文字取用 `--accent`、`--color-text-accent` 或 `--color-text-accent-strong`，讓深色主題能獨立調整文字亮度。
 
 **The Frozen Callout Exception.** 既有文章提示框保留左側 5px 色線。警示、提醒與正向提示分別使用紅、橙、綠色及相應的淡底，這組色碼限於文章提示框。
 
@@ -267,13 +263,13 @@ components:
 
 ## Elevation & Depth
 
-一般卡片、照片外框、章節導覽與頁尾使用相同的半透明底，淺色主題為 66% 白色，深色主題為 64% 深藍色。黏在視窗上方的頁首可能經過照片，因此提高底色的不透明度至 78% 與 82%。面板使用 1px 半透明白邊，上緣與左緣較亮。陰影向下偏移 12px、模糊 32px。
+玻璃只用於頁首導覽與開場面板，每個畫面最多三塊。首頁的自介與照片框各佔一塊。
 
-背景濾鏡為 `blur(20px) saturate(170%)`。它柔化面板後方的色彩，面板上的字、圖示與照片保持清晰。文章列表的卡片共用列表容器上的單一背景濾鏡。
+背景濾鏡採 `blur(12px) saturate(150%)`。開場面板的不透明度在淺、深色主題分別為 66%、74%，頁首為 78%、86%。深色玻璃採 26% 白邊，並在上緣內側加一道 8% 白色細光。
 
-**The Reading Glass Rule.** 文章、學術摘要、政策及較長的聯絡與贊助說明使用純色磨砂底。長文面板不透明度至少 90%，淺色主題為 90% 白色，深色主題為 92% 深藍色。
+**The Reading Glass Rule.** 文章、學術摘要、政策與表單一律使用不透明的 `--surface`、1px `--line` 邊框及一般陰影，閱讀區不套用背景模糊。
 
-瀏覽器缺少背景濾鏡，或讀者選擇降低透明度時，卡片、按鈕及閱讀板改用對應的實色底，頁首採用次要表面色。降低透明度時也停用背景模糊。
+瀏覽器缺少背景濾鏡，或讀者選擇降低透明度時，開場面板改用實色底，頁首採用次要表面色。降低透明度與強制色彩模式都停用背景模糊。
 
 ## Shapes
 
@@ -283,7 +279,7 @@ components:
 
 ### Buttons
 
-主按鈕標示當下可執行的動作，最小高度 48px，使用 16px 白字、700 字重及 94% 不透明的墨藍底。滑鼠移入時切換互動底色，鍵盤聚焦時顯示 3px 焦點外框。次按鈕最小高度 44px，採透明度較高的底色、有對比的細外框及連結文字色。移入時，底色轉為標籤淡色。
+主按鈕最小高度 48px，採 16px 白字、700 字重與實色墨藍底。滑鼠移入時切換互動底色，鍵盤聚焦時顯示 3px 焦點外框。次按鈕最小高度 44px，採實色底、細外框與連結文字色，移入時改用次要表面色。
 
 ### Chips
 
@@ -291,7 +287,7 @@ components:
 
 ### Cards / Containers
 
-文章入口、專案分組、聯絡表單和贊助說明使用磨砂面板。面板內的摘要、欄位或紀錄列以淡底或分隔線區分。文章主圖與上下篇連結共用閱讀板，無須在每個項目上配置另一層模糊或陰影。
+文章卡片、專案卡片、聯絡表單、贊助說明與頁尾使用實色底。面板內的摘要、欄位或紀錄列以淡底或分隔線區分。文章主圖與上下篇連結共用閱讀板。
 
 ### Inputs / Fields
 
