@@ -1,35 +1,16 @@
----
-const modules = [
-  { name: '視覺練習', selected: true },
-  { name: '動作練習' },
-  { name: '認知練習' },
-  { name: '口腔練習' },
-];
----
 <figure class="trainerhub-preview">
-  <div class="ss-stage trainerhub-stage" data-fidelity="realistic" aria-hidden="true">
-    <!-- Browser geometry adapted from stageshow/kit/window; rendered as static Astro. -->
-    <div class="ss-window trainerhub-window" data-lights="grey">
-      <div class="ss-window__bar">
-        <span class="ss-window__lights"><span class="ss-window__dot"></span><span class="ss-window__dot"></span><span class="ss-window__dot"></span></span>
-        <span class="ss-window__url">trainerhub.cc</span>
-      </div>
-      <div class="ss-window__body">
-        <div class="preview-main">
-          <p class="preview-title">選擇練習類別</p>
-          <div class="preview-modules">
-            {modules.map((module) => (
-              <div class:list={['preview-module', { 'is-selected': module.selected }]}>
-                <strong>{module.name}</strong>
-              </div>
-            ))}
-          </div>
-          <div class="preview-workflow"><span>設定參數</span><span>進行練習</span><span>匯出成績</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <figcaption>居家訓練網功能示意。選擇{modules.map((module) => module.name).join("、")}其中一類後，設定參數、進行練習，再匯出成績。實際練習請前往平台。</figcaption>
+  {['light', 'dark'].map(theme => (
+    <img
+      class={theme}
+      src={`/assets/trainerhub-lobby-${theme}.webp`}
+      alt="居家訓練網的訓練大廳畫面：左側依訓練目的篩選，右側為練習活動卡片與搜尋欄。"
+      width="1600"
+      height="1000"
+      loading="lazy"
+      decoding="async"
+    />
+  ))}
+  <figcaption>居家訓練網的訓練大廳，2026 年 12 月截圖。</figcaption>
 </figure>
 
 <style>
@@ -38,114 +19,21 @@ const modules = [
     margin: 0;
   }
 
-  .trainerhub-stage {
-    padding: var(--space-related);
-    overflow: hidden;
-  }
-
-  .trainerhub-window {
+  img {
     width: 100%;
-    overflow: hidden;
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: 0 0 0 1px var(--line), var(--shadow);
-  }
-
-  .ss-window__bar {
-    display: flex;
-    align-items: center;
-    gap: var(--space-helper);
-    height: 38px;
-    padding: 0 var(--space-sibling);
-    border-bottom: 1px solid var(--line);
-    background: var(--surface-soft);
-  }
-
-  .ss-window__lights {
-    display: flex;
-    flex-shrink: 0;
-    gap: var(--space-helper);
-  }
-
-  .ss-window__dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--color-border-strong);
-  }
-
-  .ss-window__url {
-    flex: 1;
-    min-width: 0;
-    margin-left: var(--space-helper);
-    padding: 0 var(--space-helper);
-    border-radius: 8px;
-    background: var(--surface);
-    color: var(--muted);
-    font-size: var(--font-size-small);
-    line-height: 1.5;
-  }
-
-  .preview-main {
-    padding: var(--space-inset);
-  }
-
-  .preview-title {
-    margin: 0 0 var(--space-related);
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 1.5;
-  }
-
-  .preview-modules {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-sibling);
-  }
-
-  .preview-module {
-    padding: var(--space-sibling);
+    height: auto;
     border: 1px solid var(--line);
-    border-radius: 8px;
-    font-size: 18px;
-    line-height: 1.5;
+    border-radius: var(--radius);
   }
 
-  .preview-module strong {
-    font-weight: 600;
-  }
-
-  .preview-module.is-selected {
-    border-color: transparent;
-    background: var(--accent-soft);
-    color: var(--color-badge-text);
-  }
-
-  .preview-workflow {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sibling);
-    margin-top: var(--space-related);
-    padding-top: var(--space-related);
-    border-top: 1px solid var(--line);
-    font-size: var(--font-size-small);
-    line-height: 1.7;
-    color: var(--muted);
-  }
-
-  .preview-workflow span {
-    white-space: nowrap;
-  }
+  /* The toggle names the theme it switches to. */
+  img.light { display: var(--theme-action-dark); }
+  img.dark { display: var(--theme-action-light); }
 
   figcaption {
     margin: var(--space-helper) 0 0;
     color: var(--muted);
     font-size: var(--font-size-small);
     line-height: 1.85;
-  }
-
-  @media (max-width: 760px) {
-    .trainerhub-stage { padding: var(--space-helper) 0; }
-    .preview-modules { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
