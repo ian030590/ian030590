@@ -15,7 +15,7 @@
     "prebuild": "npm run prepare:content",
     "build": "astro build && uv run python build_static_articles.py --validate dist",
     "preview": "astro preview",
-    "test": "uv run python -B -m unittest discover -s scripts -p \"test_*.py\" && node scripts/test-projects.mjs && node scripts/test-seo-check.mjs && node scripts/test-contact-worker.mjs && node scripts/test-blogger.mjs && node scripts/test-article-rendering.mjs && npm run build && node scripts/test-built-icons.mjs",
+    "test": "node scripts/test-spacing.mjs && uv run python -B -m unittest discover -s scripts -p \"test_*.py\" && node scripts/test-projects.mjs && node scripts/test-seo-check.mjs && node scripts/test-contact-worker.mjs && node scripts/test-blogger.mjs && node scripts/test-article-rendering.mjs && npm run build && node scripts/test-built-icons.mjs",
     "blogger:auth": "uv run python -B scripts/blogger_auth.py",
     "blogger:plan": "uv run python -B scripts/blogger_sync.py",
     "blogger:sync": "uv run python -B scripts/blogger_sync.py --apply",
@@ -25,6 +25,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.10",
     "astro": "7.3.8",
+    "postcss": "8.5.30",
     "typescript": "6.0.3",
     "wrangler": "4.151.0"
   },
