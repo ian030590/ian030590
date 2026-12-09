@@ -11,6 +11,18 @@ const css = readFileSync(new URL("../css/style.css", import.meta.url), "utf8");
 const disabledRule = css.match(/\.project-carousel button:disabled\s*\{([^}]+)\}/)?.[1] || "";
 assert.match(disabledRule, /visibility:\s*hidden/, "Unavailable arrows must disappear");
 assert.match(disabledRule, /pointer-events:\s*none/, "A fading arrow must release the card below it");
+assert.doesNotMatch(disabledRule, /(?:display|position|margin|padding|width):/, "Hiding an arrow must not affect layout");
+assert.match(css, /\.project-slide\s*\{[^}]*scroll-snap-align:\s*start/);
+for (const [, selectors, declarations] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+  const surfaces = selectors.split(",").filter(s =>
+    /\.(?:projects-grid|project-(?:group|carousel|scroller))(?:\[[^\]]+\]|:has\([^)]+\))?\s*$/.test(s));
+  for (const surface of surfaces) {
+    assert.doesNotMatch(surface, /:has\(|\[data-(?:at-|overflow)/, "Arrow state must affect only the controls");
+    for (const [, paint] of declarations.matchAll(/(?:^|;)\s*(?:background(?:-color|-image)?|(?:-webkit-)?backdrop-filter|box-shadow|border|mask|clip-path)\s*:\s*([^;]+)/g)) {
+      assert.match(paint.trim(), /^(?:transparent|none|0)$/, "The track and its wrappers must leave the page background clear");
+    }
+  }
+}
 assert.doesNotMatch(css, /\.project-card[^{}]*\{[^}]*text-decoration(?:-line)?:[^;}]*underline/,
   "Hover and focus on cards must leave their text undecorated");
 assert.match(projectsPage, /data-star-icon=\{icon\("star"\)\}/);
@@ -34,7 +46,7 @@ function loadProjects(response, { offline = false, withSnapshot = true, carousel
     clearTimeout, setTimeout,
     ResizeObserver: class {
       constructor(resize) { carousel.resize = resize; }
-      observe(group) { assert.equal(group, carousel.group); }
+      observe(track) { assert.equal(track, carousel.track); }
       disconnect() { carousel.disconnected = true; }
     },
     localStorage: { getItem: () => null },
@@ -217,18 +229,21 @@ await settle();
 assert.match(noSnapshot.grid.innerHTML, /github.com\/ian030590\?tab=repositories/);
 assert.match(noSnapshot.status.textContent, /無法更新/);
 
-function carouselFixture(nativeScrollEnd) {
+function carouselFixture(nativeScrollEnd, { count = 3, width = 760, cardWidth = 408.25 } = {}) {
   const carousel = {};
   const control = () => ({
     addEventListener(type, fn) { this[type] = fn; },
-    focus() { if (!this.disabled) carousel.focused = this; },
+    focus(options) {
+      if (options) assert.equal(options.preventScroll, true, "Transferring focus must not scroll the track or page");
+      if (!this.disabled) carousel.focused = this;
+    },
   });
   const prev = control();
   const next = control();
   const status = { textContent: "" };
   const track = Object.assign(control(), {
-    clientWidth: 760, scrollLeft: 0,
-    get scrollWidth() { return Math.max(this.clientWidth, 1289); },
+    clientWidth: width, scrollLeft: 0,
+    get scrollWidth() { return Math.max(this.clientWidth, Math.round(32 + count * cardWidth + (count - 1) * 16)); },
     getBoundingClientRect: () => ({ left: 50 }),
     scrollBy({ left, behavior }) {
       assert.equal(behavior, undefined, "CSS controls scroll motion");
@@ -236,13 +251,11 @@ function carouselFixture(nativeScrollEnd) {
     },
   });
   if (nativeScrollEnd) track.onscrollend = null;
-  const offsets = [0, 424.25, 848.5];
-  track.children = offsets.map((offset, i) => ({
-    getBoundingClientRect: () => ({ left: 66 + offset - track.scrollLeft, width: 408.25 }),
-    getAttribute: () => `第 ${i + 1} 個，共 3 個`,
+  track.children = Array.from({ length: count }, (_, i) => ({
+    getBoundingClientRect: () => ({ left: 66 + i * (cardWidth + 16) - track.scrollLeft, width: cardWidth }),
+    getAttribute: () => `第 ${i + 1} 個，共 ${count} 個`,
   }));
   const group = {
-    get clientWidth() { return track.clientWidth; },
     querySelector: (selector) => selector === ".project-scroller" ? track : status,
     querySelectorAll: () => [prev, next],
   };
@@ -252,7 +265,7 @@ function carouselFixture(nativeScrollEnd) {
 for (const nativeScrollEnd of [true, false]) {
   const carousel = carouselFixture(nativeScrollEnd);
   const { track, prev, next, status } = carousel;
-  const middle = 264.375; // Second card's center at the track's center.
+  const middle = 424.25; // One card and its gap.
   const end = track.scrollWidth - track.clientWidth;
   const finish = async () => {
     if (nativeScrollEnd) track.scrollend();
@@ -307,4 +320,29 @@ for (const nativeScrollEnd of [true, false]) {
   assert.equal(carousel.disconnected, true);
 }
 
-console.log("Project checks passed: carousel semantics, finite steps, rapid clicks, swipe, focus, resize, scrollend fallback, sorted cards and offline states.");
+// At the site's 1248px content width, three cards fit between the 16px scroll gutters.
+const desktopCard = (1248 - 2 * 16) / 3;
+for (const count of [3, 6]) {
+  const carousel = carouselFixture(true, { count, width: 1280, cardWidth: desktopCard });
+  const { track, prev, next } = carousel;
+  loadProjects(null, { offline: true, carousel });
+  assert.ok(prev.disabled);
+  if (count === 3) {
+    assert.ok(next.disabled, "A row that fits must not offer a few pixels of travel");
+    continue;
+  }
+  const start = track.children[0].getBoundingClientRect().left;
+  for (let index = 1; index <= count - 3; index++) {
+    next.click();
+    track.scrollLeft = track.destination;
+    track.scrollend();
+    assert.ok(!prev.disabled);
+    assert.ok(Math.abs(track.children[index].getBoundingClientRect().left - start) < 1,
+      "Every reachable card must land on the same leading edge as the first");
+  }
+  assert.ok(next.disabled);
+  prev.click();
+  assert.ok(Math.abs(track.destination - 2 * (desktopCard + 16)) < 1, "Previous leaves the final stop in one click");
+}
+
+console.log("Project checks passed: transparent tracks, stable snap positions, finite steps, focus, resize, sorted cards and offline states.");

@@ -781,28 +781,34 @@ main[tabindex="-1"] {
 }
 
 .project-carousel {
-  margin-inline: calc(-1 * var(--site-gutter));
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
 .project-scroller {
+  --project-gap: 16px;
   display: flex;
-  gap: 16px;
-  margin-block: -8px;
+  gap: var(--project-gap);
+  margin: -8px calc(-1 * var(--site-gutter));
   padding: 24px var(--site-gutter);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--site-gutter);
   scrollbar-width: none;
-  border-radius: var(--radius);
 }
 .project-scroller::-webkit-scrollbar { display: none; }
 .project-slide {
   flex: 0 0 min(408px, 85vw, 100%);
   min-width: 0;
-  scroll-snap-align: center;
+  scroll-snap-align: start;
+}
+/* Avoid a few pixels of overflow when a full row fits. */
+@media (min-width: 808px) {
+  .project-slide { flex-basis: min(408px, (100% - var(--project-gap)) / 2); }
+}
+@media (min-width: 1200px) {
+  .project-slide { flex-basis: calc((100% - 2 * var(--project-gap)) / 3); }
 }
 .project-carousel button {
   position: absolute;
@@ -820,8 +826,8 @@ main[tabindex="-1"] {
   border-radius: 50%;
   box-shadow: var(--shadow);
 }
-.project-prev { inset-inline-start: var(--site-gutter); }
-.project-next { inset-inline-end: var(--site-gutter); }
+.project-prev { inset-inline-start: 0; }
+.project-next { inset-inline-end: 0; }
 .project-carousel button:enabled:hover { background: var(--surface); }
 .project-carousel button:disabled {
   visibility: hidden;
@@ -873,9 +879,8 @@ main[tabindex="-1"] {
 
 @media (prefers-reduced-motion: no-preference) {
   .project-carousel button {
-    transition: opacity 160ms ease-out, scale 160ms ease-out, visibility 160ms;
+    transition: opacity 160ms ease-out, visibility 160ms;
   }
-  .project-carousel button:disabled { scale: 0.9; }
   .project-card {
     transition: transform 160ms ease-out, box-shadow 160ms ease-out;
   }
@@ -2929,7 +2934,7 @@ a.contact-channel:hover {
   }
 }
 
-/* Each project scroller and article grid shares one backdrop filter across its cards. */
+/* Blog cards share a filter on their grid. Each project card frosts its own background. */
 .glass-panel,
 .project-card,
 .article-card,
@@ -2948,7 +2953,7 @@ a.contact-channel:hover {
 }
 
 .glass-panel,
-.project-scroller,
+.project-card,
 .articles-grid,
 .article-pagination,
 .article-page-layout > .container,

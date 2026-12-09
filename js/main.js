@@ -173,7 +173,10 @@
           const other = focused === prev ? next : prev;
           (other.disabled ? track : other).focus({ preventScroll: true });
         }
-        if (announceChange && index !== current) status.textContent = slides[index].getAttribute("aria-label");
+        if (announceChange && index !== current) {
+          const slide = next.disabled ? slides.at(-1) : slides[index];
+          status.textContent = slide.getAttribute("aria-label");
+        }
         current = index;
       }
       function settle() {
@@ -207,22 +210,21 @@
       }, { passive: true });
 
       function resize() {
-        if (measuredWidth === group.clientWidth) return;
-        measuredWidth = group.clientWidth;
-        const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+        if (measuredWidth === track.clientWidth) return;
+        measuredWidth = track.clientWidth;
+        const first = slides[0].getBoundingClientRect().left;
         const end = track.scrollWidth - track.clientWidth;
-        positions = slides.map((slide) => {
-          const rect = slide.getBoundingClientRect();
-          const target = track.scrollLeft + rect.left + rect.width / 2 - center;
-          return Math.max(0, Math.min(end, target));
-        });
+        // Several trailing cards can share the same final, reachable scroll position.
+        positions = slides.map(slide => slide.getBoundingClientRect().left - first)
+          .filter(left => left < end - 1);
+        positions.push(end);
         pending = null;
         announce = false;
         sync(false);
       }
       resize();
       const observer = new ResizeObserver(resize);
-      observer.observe(group, { box: "border-box" });
+      observer.observe(track, { box: "border-box" });
       return () => { observer.disconnect(); clearTimeout(timer); };
     }
 
