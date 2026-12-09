@@ -77,8 +77,10 @@ assert.deepEqual(trail.itemListElement, [
 ]);
 assert.equal(articleSchema({ ...posts[0], tags: [] })['@graph'][1].itemListElement[2].name, post.title);
 assert.match(cards(posts), /復健 &amp; &lt;標題&gt;/);
-assert.deepEqual(cards([posts[0], posts[0]]).match(/loading="[^"]+"(?: fetchpriority="high")?/g),
-  ['loading="eager" fetchpriority="high"', 'loading="lazy"']);
+assert.deepEqual(cards([posts[0], posts[0]]).match(/width="[^"]+" height="[^"]+" loading="[^"]+"(?: fetchpriority="[^"]+")?/g), [
+  'width="1200" height="675" loading="eager" fetchpriority="high"',
+  'width="1200" height="675" loading="lazy"',
+]);
 for (const xml of [sitemap(posts, routes), rss(posts)]) {
   assert.doesNotMatch(xml, /blog\.example|\/article\?id=123|001_視覺復健\.html/);
   assert.ok(xml.includes(new URL(route, SITE).href));

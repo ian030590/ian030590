@@ -417,7 +417,7 @@
             .join("");
           const imageMarkup = post.imageUrl
             ? `<div class="article-visual">
-                <img src="${escapeHtml(post.imageUrl)}" alt="" ${index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} />
+                <img src="${escapeHtml(post.imageUrl)}" alt="" width="1200" height="675" ${index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} />
                 ${badge}
               </div>`
             : `<div class="article-visual no-image">${badge}</div>`;

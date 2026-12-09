@@ -1050,7 +1050,7 @@ button {
 .pagination-button:disabled {
   color: var(--muted);
   border-color: var(--line);
-  cursor: default;
+  cursor: not-allowed;
 }
 
 .pagination-button:focus-visible,
@@ -1848,7 +1848,8 @@ a.article-badge:hover {
 
 .article-references h2,
 .article-page-layout .ot-blog-article .article-references h2 {
-  padding-left: var(--space-helper);
+  border-left: 0;
+  padding-left: 0;
   font-size: 20px;
   color: var(--ink);
   margin-bottom: var(--space-related);
@@ -2168,7 +2169,6 @@ a.prev-next-card:hover {
 .prev-next-nav .prev-next-card.is-disabled {
   border: 1px dashed var(--color-border-strong);
   color: var(--muted);
-  cursor: default;
   transform: none;
   box-shadow: none;
 }
@@ -2322,6 +2322,8 @@ a.prev-next-card:hover {
 
 .article-body-content h2,
 .article-page-layout .ot-blog-article .article-body-content h2 {
+  border-left: 0;
+  padding-left: 0;
   font-size: 24px;
   line-height: 1.4;
   color: var(--ink);
@@ -2427,7 +2429,7 @@ a.prev-next-card:hover {
 }
 
 .callout-box,
-.article-page-layout .ot-blog-article .callout-box {
+.container > .ot-blog-article .callout-box {
   background: var(--surface-soft);
   border: 1px solid var(--line);
   /* impeccable-disable-next-line side-tab -- user confirmed: article callout accent kept for frozen article pages */
@@ -2469,9 +2471,6 @@ a.prev-next-card:hover {
   margin-bottom: var(--space-helper);
 }
 
-.article-page-layout .ot-blog-article .article-body-content h2 {
-  padding-left: var(--space-helper);
-}
 .article-page-layout .ot-blog-article .article-author-note {
   margin-top: var(--space-group);
   padding-top: var(--space-related);
@@ -2825,7 +2824,6 @@ a.contact-channel:hover {
 }
 .contact-form-footer .button-primary:disabled {
   opacity: 0.6;
-  cursor: progress;
 }
 /* Spam trap: hidden from people, filled in by bots. */
 .contact-form-trap {
@@ -3154,8 +3152,11 @@ a.contact-channel:hover {
   color: var(--color-action-primary-text);
 }
 
-a[href], button:enabled, select:enabled, summary, label[for] {
+:where(a[href], button:enabled, select:enabled, summary, label[for]) {
   cursor: pointer;
+}
+:disabled, [aria-disabled="true"] {
+  cursor: not-allowed;
 }
 
 @media (max-width: 960px) {

@@ -230,7 +230,7 @@ export function cards(posts) {
   return '<div class="articles-grid">' + posts.map((post, index) => `
     <article class="article-card ${index === 0 && posts.length > 1 ? 'article-card--featured' : ''}">
       <a class="card-link" href="${escape(post.link)}">
-        <div class="article-visual ${post.imageUrl ? '' : 'no-image'}">${post.imageUrl ? `<img src="${escape(post.imageUrl)}" alt="" ${index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}>` : ''}${index === 0 ? '<span class="featured-badge">最新專題</span>' : ''}</div>
+        <div class="article-visual ${post.imageUrl ? '' : 'no-image'}">${post.imageUrl ? `<img src="${escape(post.imageUrl)}" alt="" width="1200" height="675" ${index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}>` : ''}${index === 0 ? '<span class="featured-badge">最新專題</span>' : ''}</div>
         <div class="article-content">
           <div class="card-tags-row">${post.tags.map((tag) => `<span class="card-tag-pill">${escape(tag)}</span>`).join('')}</div>
           <h2 class="article-title">${escape(post.title)}</h2>
