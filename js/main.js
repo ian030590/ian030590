@@ -122,6 +122,11 @@
       ["開發工具與其他", ["claudebraincodexhands"]],
     ];
 
+    // Image errors do not bubble. Capture them on the grid for both snapshot and live cards.
+    projectsGrid.addEventListener("error", (event) => {
+      if (event.target.matches(".project-preview img")) event.target.hidden = true;
+    }, true);
+
     const renderProject = (repo) => {
       const description = repo.description ?? "";
       const separator = description.indexOf(" / ");
@@ -129,25 +134,23 @@
       const summary = separator >= 0 && description.slice(separator + 3).trim() && /\p{Script=Han}/u.test(first)
         ? first.trim()
         : description;
-      const updatedDate = new Date(repo.updated_at).toLocaleDateString("zh-TW", {
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-      });
+      const updatedDate = new Date(repo.updated_at).toISOString().slice(0, 10).replaceAll("-", "/");
+      const repoPath = encodeURIComponent(repo.name);
+      const stars = escapeHtml(repo.stargazers_count ?? 0);
 
       return `
         <li>
-          <a class="project-row" href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer">
-            <h3>${escapeHtml(repo.name)}</h3>
-            ${summary ? `<p>${escapeHtml(summary)}</p>` : ""}
-            <div class="project-meta">
-              <time datetime="${escapeHtml(repo.updated_at)}">更新於 ${escapeHtml(updatedDate)}</time>
-              ${repo.stargazers_count > 0 ? `<span>${escapeHtml(repo.stargazers_count)} 顆星</span>` : ""}
-              ${repo.archived ? "<span>已封存</span>" : ""}
-              <span class="project-source">
-                <span>在 GitHub 查看</span>
-                ${projectsGrid.dataset?.sourceIcon || ""}
-              </span>
+          <a class="project-card" href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" aria-labelledby="repo-${repoPath}">
+            <div class="project-preview">
+              <img src="https://opengraph.githubassets.com/1/${githubUser}/${repoPath}" alt="" width="1200" height="600" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-content">
+              <h3 id="repo-${repoPath}">${escapeHtml(repo.name)}</h3>
+              ${summary ? `<p>${escapeHtml(summary)}</p>` : ""}
+              <div class="project-meta">
+                <span class="project-stars" role="img" aria-label="${stars} 顆星">${projectsGrid.dataset.starIcon}${stars}</span>
+                <time datetime="${escapeHtml(repo.updated_at)}">${updatedDate}</time>
+              </div>
             </div>
           </a>
         </li>
@@ -182,22 +185,21 @@
         }
         return { title, repos };
       });
-      const otherRepos = [...active.values()].sort(
-        (a, b) => new Date(b.updated_at) - new Date(a.updated_at),
-      );
-      groups.at(-1).repos.push(...otherRepos);
-      archived.sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+      groups.at(-1).repos.push(...active.values());
       groups.push({ title: "已封存作品", repos: archived });
 
       projectsGrid.innerHTML = groups.map(({ title, repos }, index) => {
         if (!repos.length) return "";
-        const headingId = escapeHtml(`project-group-${index + 1}`);
+        const headingId = `project-group-${index + 1}`;
+        repos.sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at));
         return `
-          <section class="project-group" aria-labelledby="${headingId}">
+          <section class="project-group">
             <h2 id="${headingId}">${escapeHtml(title)}</h2>
-            <ul class="project-entries" role="list">
-              ${repos.map(renderProject).join("")}
-            </ul>
+            <div class="project-scroller" role="region" tabindex="0" aria-labelledby="${headingId}">
+              <ul class="project-entries" role="list">
+                ${repos.map(renderProject).join("")}
+              </ul>
+            </div>
           </section>
         `;
       }).join("");
@@ -219,7 +221,7 @@
       })
       .then((repositories) => {
         renderProjects(repositories);
-        if (projectsStatus) projectsStatus.textContent = "已同步 GitHub 最新公開專案；已封存作品以標籤註明。";
+        if (projectsStatus) projectsStatus.textContent = "已同步 GitHub 最新公開專案。";
       })
       .catch(() => {
         if (snapshot.repositories.length) {
